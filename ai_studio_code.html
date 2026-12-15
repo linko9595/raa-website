@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>raa web | راء قهوة مختصة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    :root {
+      --espresso: #5E2311;
+      --espresso-dark: #3B1408;
+      --caramel: #C97A2B;
+      --caramel-light: #DC8E3D;
+      --gold-cream: #FAD689;
+      --gold-soft: #FCE8BA;
+      --sky-cup: #7DD3EC;
+      --sky-light: #E2F6FC;
+      --bg-cream: #FFF9EF;
+      --card-bg: #FFFFFF;
+      --text-main: #3A180D;
+      --text-muted: #7D5A4B;
+      --shadow-sm: 0 6px 20px rgba(94, 35, 17, 0.08);
+      --shadow-md: 0 14px 35px rgba(94, 35, 17, 0.14);
+      --radius-lg: 24px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg-cream); }
+    ::-webkit-scrollbar-thumb { background: var(--caramel); border-radius: 10px; }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(59, 20, 8, 0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 2px solid rgba(250, 214, 137, 0.25);
+      padding: 12px 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand-mini {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .brand-badge {
+      background: var(--gold-cream);
+      color: var(--espresso);
+      font-weight: 900;
+      font-size: 1.35rem;
+      padding: 4px 14px;
+      border-radius: 14px;
+      box-shadow: 0 4px 12px rgba(250, 214, 137, 0.3);
+      line-height: 1.3;
+    }
+
+    .brand-title { display: flex; flex-direction: column; }
+    .brand-title strong { color: var(--gold-cream); font-size: 1.05rem; font-weight: 800; }
+    .brand-title span { color: var(--sky-cup); font-size: 0.72rem; letter-spacing: 1.2px; font-weight: 800; text-transform: uppercase; }
+
+    nav { display: flex; align-items: center; gap: 20px; }
+    nav a { color: #FFF4DF; text-decoration: none; font-weight: 700; font-size: 0.93rem; transition: color 0.25s; }
+    nav a:hover { color: var(--gold-cream); }
+
+    .cart-btn {
+      background: linear-gradient(135deg, var(--gold-cream), #F3BE58);
+      color: var(--espresso-dark);
+      border: none;
+      padding: 10px 18px;
+      border-radius: 50px;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.92rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 15px rgba(250, 214, 137, 0.3);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .cart-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(250, 214, 137, 0.45); }
+
+    .cart-count {
+      background: var(--espresso);
+      color: var(--gold-cream);
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      background: radial-gradient(circle at top right, #D88735 0%, #B9691E 48%, #5E2311 100%);
+      color: #FFF9EE;
+      padding: 60px 5% 76px;
+      overflow: hidden;
+      border-bottom-left-radius: 42px;
+      border-bottom-right-radius: 42px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(250, 214, 137, 0.14) 1.5px, transparent 1.5px);
+      background-size: 28px 28px;
+      pointer-events: none;
+    }
+
+    .hero-container {
+      position: relative;
+      z-index: 2;
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      align-items: center;
+      gap: 40px;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(250, 214, 137, 0.45);
+      color: var(--gold-soft);
+      padding: 6px 16px;
+      border-radius: 50px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+      backdrop-filter: blur(6px);
+    }
+
+    .hero-pill span.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--sky-cup); }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4.3vw, 3.25rem);
+      font-weight: 900;
+      line-height: 1.25;
+      margin-bottom: 16px;
+      text-shadow: 0 4px 16px rgba(59, 20, 8, 0.35);
+    }
+    .hero h1 span { color: var(--gold-cream); }
+    .hero p { font-size: 1.05rem; color: #FDEFD5; max-width: 550px; margin-bottom: 28px; }
+
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; }
+
+    .btn-primary {
+      background: var(--gold-cream);
+      color: var(--espresso-dark);
+      padding: 13px 28px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 1rem;
+      box-shadow: 0 8px 24px rgba(59, 20, 8, 0.25);
+      transition: all 0.25s;
+      border: 2px solid var(--gold-cream);
+    }
+    .btn-primary:hover { background: #fff; border-color: #fff; transform: translateY(-2px); }
+
+    .btn-secondary {
+      background: rgba(59, 20, 8, 0.45);
+      color: #FFF;
+      padding: 13px 26px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1rem;
+      border: 2px solid rgba(250, 214, 137, 0.5);
+      transition: all 0.25s;
+    }
+    .btn-secondary:hover { background: rgba(59, 20, 8, 0.75); border-color: var(--gold-cream); }
+
+    .hero-logo-card {
+      background: linear-gradient(145deg, rgba(59, 20, 8, 0.85), rgba(94, 35, 17, 0.65));
+      border: 2px solid rgba(250, 214, 137, 0.45);
+      border-radius: 32px;
+      padding: 36px 28px;
+      text-align: center;
+      box-shadow: 0 24px 50px rgba(32, 10, 4, 0.4);
+      backdrop-filter: blur(8px);
+    }
+
+    .raa-sticker {
+      display: inline-block;
+      background: var(--gold-cream);
+      padding: 18px 42px;
+      border-radius: 38px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3), inset 0 -4px 0 #E5B95E;
+      margin-bottom: 18px;
+      transform: rotate(-2deg);
+      transition: transform 0.3s;
+    }
+    .hero-logo-card:hover .raa-sticker { transform: rotate(0deg) scale(1.03); }
+    .raa-sticker-text { font-size: 4.2rem; font-weight: 900; color: var(--espresso); line-height: 1; display: block; }
+
+    .raa-sub-sticker {
+      display: inline-block;
+      background: var(--gold-cream);
+      color: var(--espresso);
+      font-weight: 800;
+      font-size: 1.15rem;
+      padding: 6px 22px;
+      border-radius: 50px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+    }
+
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      gap: 22px;
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px dashed rgba(250, 214, 137, 0.3);
+      font-size: 0.86rem;
+      color: var(--gold-soft);
+    }
+    .hero-stats strong { display: block; font-size: 1.15rem; color: var(--sky-cup); }
+
+    /* Loyalty QR Gift Section */
+    .loyalty-section {
+      max-width: 1120px;
+      margin: -34px auto 40px;
+      padding: 0 5%;
+      position: relative;
+      z-index: 10;
+    }
+
+    .loyalty-card {
+      background: linear-gradient(135deg, #FFFDF9 0%, #FFF3DC 100%);
+      border: 2.5px solid var(--gold-cream);
+      border-radius: 30px;
+      padding: 28px 32px;
+      box-shadow: 0 18px 42px rgba(94, 35, 17, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+
+    .qr-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .qr-frame {
+      background: #FFFFFF;
+      padding: 15px;
+      border-radius: 22px;
+      border: 2.5px solid var(--espresso);
+      box-shadow: 0 10px 24px rgba(94, 35, 17, 0.12);
+      width: 206px;
+      height: 206px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #qrcodeBox {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+    }
+
+    #qrcodeBox img,
+    #qrcodeBox canvas {
+      max-width: 100%;
+      max-height: 100%;
+      display: block;
+    }
+
+    .qr-direct-link {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--espresso);
+      text-decoration: none;
+      background: var(--gold-soft);
+      padding: 4px 12px;
+      border-radius: 50px;
+      border: 1px solid var(--caramel);
+      transition: background 0.2s;
+    }
+    .qr-direct-link:hover { background: var(--gold-cream); }
+
+    .loyalty-content { flex: 1; min-width: 260px; }
+
+    .loyalty-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--sky-light);
+      color: #0F5E76;
+      border: 1px solid #AEE5F6;
+      padding: 4px 14px;
+      border-radius: 50px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .loyalty-headline-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 10px;
+    }
+
+    .loyalty-headline-row h2 {
+      font-size: clamp(1.35rem, 2.8vw, 1.85rem);
+      font-weight: 900;
+      color: var(--espresso);
+      line-height: 1.35;
+    }
+
+    /* Exclamation Button (!) */
+    .info-exclaim-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 2.5px solid var(--espresso);
+      background: linear-gradient(135deg, var(--gold-cream), #F3BE58);
+      color: var(--espresso-dark);
+      font-family: inherit;
+      font-size: 1.5rem;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 5px 15px rgba(201, 122, 43, 0.3);
+      transition: transform 0.2s, background 0.2s;
+      flex-shrink: 0;
+    }
+
+    .info-exclaim-btn:hover {
+      transform: scale(1.1);
+      background: var(--espresso);
+      color: var(--gold-cream);
+    }
+
+    .info-exclaim-hint {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--caramel);
+      cursor: pointer;
+    }
+
+    .loyalty-sub { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 14px; }
+
+    /* Terms & Conditions Box */
+    .terms-box {
+      display: none;
+      background: #FFFFFF;
+      border: 2px solid var(--caramel);
+      border-radius: 18px;
+      padding: 16px 20px;
+      margin-top: 12px;
+      box-shadow: var(--shadow-sm);
+      animation: fadeSlide 0.25s ease-out;
+    }
+    .terms-box.show { display: block; }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .terms-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed rgba(94, 35, 17, 0.16);
+    }
+    .terms-header strong { color: var(--espresso); font-size: 1.02rem; font-weight: 900; display: flex; align-items: center; gap: 6px; }
+    .terms-close { background: var(--bg-cream); border: 1px solid rgba(94, 35, 17, 0.15); color: var(--espresso); width: 28px; height: 28px; border-radius: 50%; font-weight: 800; cursor: pointer; }
+
+    .terms-list { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 0.95rem; font-weight: 700; color: var(--text-main); }
+    .terms-note { margin-top: 10px; padding: 8px 12px; background: var(--bg-cream); border-right: 4px solid var(--caramel); border-radius: 8px; font-size: 0.88rem; font-weight: 700; color: var(--espresso); }
+
+    /* Menu Section */
+    .menu-section { max-width: 1240px; margin: 48px auto; padding: 0 5%; }
+    .section-header { text-align: center; margin-bottom: 32px; }
+    .section-tag { display: inline-block; background: var(--sky-light); color: #146B84; font-weight: 800; font-size: 0.82rem; padding: 4px 14px; border-radius: 50px; margin-bottom: 10px; border: 1px solid #B6E8F7; }
+    .section-header h2 { font-size: 2.1rem; font-weight: 900; color: var(--espresso); margin-bottom: 6px; }
+    .section-header p { color: var(--text-muted); font-size: 0.98rem; }
+
+    .menu-controls {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
+      margin-bottom: 32px; background: #FFF; padding: 14px 18px; border-radius: 22px;
+      box-shadow: var(--shadow-sm); border: 1px solid rgba(201, 122, 43, 0.16);
+    }
+
+    .filter-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tab-btn {
+      background: var(--bg-cream); color: var(--espresso); border: 1.5px solid rgba(94, 35, 17, 0.12);
+      padding: 9px 16px; border-radius: 50px; font-family: inherit; font-weight: 700; font-size: 0.9rem; cursor: pointer; transition: all 0.25s;
+    }
+    .tab-btn:hover { border-color: var(--caramel); background: var(--gold-soft); }
+    .tab-btn.active { background: var(--espresso); color: var(--gold-cream); border-color: var(--espresso); box-shadow: 0 4px 12px rgba(94, 35, 17, 0.25); }
+
+    .search-box { position: relative; flex: 1; min-width: 220px; max-width: 300px; }
+    .search-box input {
+      width: 100%; padding: 10px 38px 10px 14px; border-radius: 50px; border: 1.5px solid rgba(94, 35, 17, 0.18);
+      background: var(--bg-cream); font-family: inherit; font-size: 0.92rem; color: var(--text-main); outline: none;
+    }
+    .search-box input:focus { border-color: var(--caramel); background: #FFF; }
+    .search-box svg { position: absolute; right: 13px; top: 50%; transform: translateY(-50%); width: 18px; height: 18px; color: var(--text-muted); }
+
+    .category-group { margin-bottom: 46px; }
+    .category-banner {
+      display: flex; align-items: center; justify-content: space-between;
+      background: linear-gradient(90deg, var(--caramel), #D98B3A); color: #FFF;
+      padding: 14px 24px; border-radius: 18px; margin-bottom: 22px; box-shadow: 0 8px 20px rgba(201, 122, 43, 0.24);
+    }
+    .category-banner h3 { font-size: 1.28rem; font-weight: 800; display: flex; align-items: center; gap: 10px; }
+    .category-banner span.en-label { font-size: 0.82rem; font-weight: 800; letter-spacing: 1.4px; background: rgba(59, 20, 8, 0.28); color: var(--gold-cream); padding: 4px 12px; border-radius: 50px; }
+
+    .menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 22px; }
+    .menu-card {
+      background: var(--card-bg); border-radius: var(--radius-lg); padding: 18px;
+      box-shadow: var(--shadow-sm); border: 1.5px solid rgba(201, 122, 43, 0.14);
+      display: flex; flex-direction: column; justify-content: space-between; position: relative;
+      transition: transform 0.28s, box-shadow 0.28s, border-color 0.28s;
+    }
+    .menu-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); border-color: var(--caramel); }
+
+    .best-badge {
+      position: absolute; top: 14px; left: 14px;
+      background: linear-gradient(135deg, var(--gold-cream), #F5BD4E);
+      color: var(--espresso-dark); font-weight: 900; font-size: 0.75rem;
+      padding: 5px 11px; border-radius: 50px; box-shadow: 0 4px 10px rgba(245, 189, 78, 0.4); z-index: 2;
+    }
+    .cal-badge {
+      position: absolute; top: 14px; right: 14px; background: rgba(255, 255, 255, 0.88);
+      color: var(--text-muted); font-weight: 700; font-size: 0.72rem; padding: 3px 9px;
+      border-radius: 50px; z-index: 2; border: 1px solid rgba(94, 35, 17, 0.08);
+    }
+
+    .item-visual {
+      height: 140px; background: linear-gradient(180deg, #FFF5E2 0%, #FCE9C7 100%);
+      border-radius: 18px; display: flex; align-items: center; justify-content: center;
+      margin-bottom: 14px; position: relative; overflow: hidden;
+    }
+    .item-visual::after { content: "RAA"; position: absolute; bottom: -8px; right: 10px; font-size: 2.2rem; font-weight: 900; color: rgba(201, 122, 43, 0.08); pointer-events: none; }
+
+    .item-info h4 { font-size: 1.15rem; font-weight: 800; color: var(--espresso); margin-bottom: 4px; }
+    .item-info p { font-size: 0.84rem; color: var(--text-muted); margin-bottom: 12px; min-height: 38px; }
+
+    .temp-selector { display: flex; gap: 6px; margin-bottom: 12px; }
+    .temp-pill {
+      flex: 1; padding: 5px 8px; border-radius: 50px; border: 1.5px solid rgba(94, 35, 17, 0.16);
+      background: var(--bg-cream); font-family: inherit; font-size: 0.78rem; font-weight: 700;
+      color: var(--text-main); cursor: pointer; transition: all 0.2s;
+    }
+    .temp-pill.active-hot { background: #FDE7D6; border-color: var(--caramel); color: var(--espresso-dark); }
+    .temp-pill.active-cold { background: var(--sky-light); border-color: #39A9CC; color: #0E566E; }
+
+    .item-footer { display: flex; align-items: center; justify-content: space-between; padding-top: 12px; border-top: 1px dashed rgba(94, 35, 17, 0.12); }
+    .price-tag { display: flex; align-items: baseline; gap: 4px; }
+    .price-tag strong { font-size: 1.32rem; font-weight: 900; color: var(--caramel); }
+    .price-tag span { font-size: 0.78rem; font-weight: 700; color: var(--text-muted); }
+
+    .add-btn {
+      background: var(--espresso); color: var(--gold-cream); border: none; padding: 8px 16px;
+      border-radius: 50px; font-family: inherit; font-weight: 700; font-size: 0.85rem; cursor: pointer; transition: all 0.2s;
+    }
+    .add-btn:hover { background: var(--caramel); color: #FFF; transform: scale(1.04); }
+
+    .features-strip { background: var(--espresso-dark); color: #FFF9EE; padding: 52px 5%; margin-top: 40px; }
+    .features-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; }
+    .feature-box { background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(250, 214, 137, 0.2); border-radius: 20px; padding: 24px; text-align: center; }
+    .feature-icon { width: 54px; height: 54px; background: rgba(250, 214, 137, 0.15); color: var(--gold-cream); border-radius: 16px; display: inline-flex; align-items: center; justify-content: center; font-size: 1.6rem; margin-bottom: 12px; }
+    .feature-box h4 { color: var(--gold-cream); font-size: 1.08rem; margin-bottom: 6px; }
+    .feature-box p { font-size: 0.87rem; color: #E7D2BC; }
+
+    footer { background: #2A0D04; color: #D7BFA9; text-align: center; padding: 28px 5%; font-size: 0.88rem; border-top: 1px solid rgba(250, 214, 137, 0.15); }
+    footer strong { color: var(--gold-cream); }
+
+    /* Cart Drawer */
+    .drawer-overlay { position: fixed; inset: 0; background: rgba(30, 10, 4, 0.6); backdrop-filter: blur(4px); z-index: 200; opacity: 0; pointer-events: none; transition: opacity 0.3s; }
+    .drawer-overlay.open { opacity: 1; pointer-events: all; }
+
+    .cart-drawer {
+      position: fixed; top: 0; left: 0; width: 100%; max-width: 410px; height: 100vh;
+      background: var(--bg-cream); z-index: 210; transform: translateX(-100%);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex; flex-direction: column; box-shadow: 12px 0 40px rgba(0,0,0,0.3);
+    }
+    .cart-drawer.open { transform: translateX(0); }
+    .drawer-header { background: var(--espresso); color: var(--gold-cream); padding: 20px 22px; display: flex; align-items: center; justify-content: space-between; }
+    .drawer-header h3 { font-size: 1.2rem; font-weight: 800; }
+    .close-drawer { background: rgba(255,255,255,0.12); border: none; color: #FFF; width: 34px; height: 34px; border-radius: 50%; font-size: 1.2rem; cursor: pointer; }
+    .drawer-body { flex: 1; overflow-y: auto; padding: 20px; }
+    .empty-cart { text-align: center; padding: 60px 20px; color: var(--text-muted); }
+    .empty-cart span { font-size: 3rem; display: block; margin-bottom: 10px; }
+
+    .cart-item {
+      background: #FFF; border-radius: 16px; padding: 14px; margin-bottom: 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      box-shadow: 0 3px 10px rgba(94, 35, 17, 0.06); border: 1px solid rgba(201, 122, 43, 0.14);
+    }
+    .cart-item-info h5 { font-size: 0.96rem; color: var(--espresso); font-weight: 800; }
+    .cart-item-info span { font-size: 0.84rem; color: var(--caramel); font-weight: 700; }
+    .qty-controls { display: flex; align-items: center; gap: 8px; }
+    .qty-btn {
+      width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid var(--espresso);
+      background: transparent; color: var(--espresso); font-weight: 800; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .qty-btn:hover { background: var(--espresso); color: var(--gold-cream); }
+
+    .drawer-footer { background: #FFF; padding: 18px 22px; border-top: 1px solid rgba(94, 35, 17, 0.12); }
+    .total-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; font-size: 1.1rem; font-weight: 800; color: var(--espresso); }
+    .total-row strong { color: var(--caramel); font-size: 1.35rem; }
+    .checkout-btn {
+      width: 100%; background: linear-gradient(135deg, var(--caramel), var(--espresso));
+      color: #FFF; border: none; padding: 13px; border-radius: 50px; font-family: inherit; font-weight: 800; font-size: 1rem; cursor: pointer;
+    }
+
+    .toast {
+      position: fixed; bottom: 24px; right: 24px; background: var(--espresso-dark); color: var(--gold-cream);
+      padding: 12px 22px; border-radius: 50px; font-weight: 700; font-size: 0.9rem; box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+      border: 1px solid rgba(250, 214, 137, 0.4); transform: translateY(80px); opacity: 0; transition: all 0.3s; z-index: 300;
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+
+    @media (max-width: 860px) {
+      .hero-container { grid-template-columns: 1fr; text-align: center; }
+      .hero p { margin-left: auto; margin-right: auto; }
+      .hero-actions { justify-content: center; }
+      nav { display: none; }
+      .loyalty-card { justify-content: center; text-align: center; padding: 24px 20px; }
+      .loyalty-headline-row { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <a href="#" class="brand-mini">
+      <div class="brand-badge">راء</div>
+      <div class="brand-title">
+        <strong>راء قهوة مختصة</strong>
+        <span>RAA WEB</span>
+      </div>
+    </a>
+
+    <nav>
+      <a href="#gift-qr">كود الهدية 🎁</a>
+      <a href="#drinks-section">المشروبات</a>
+      <a href="#sweets-section">الحلويات</a>
+      <a href="#boxes-section">البوكسات</a>
+    </nav>
+
+    <button class="cart-btn" onclick="toggleCart()">
+      <span>سلة الطلبات</span>
+      <span class="cart-count" id="cartCount">0</span>
+    </button>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-container">
+      <div class="hero-text">
+        <div class="hero-pill">
+          <span class="dot"></span>
+          <span>RAA WEB — قهوة مختصة وحلويات بلجيكية</span>
+        </div>
+        <h1>استمتع بمذاق القهوة المختصة في <span>راء كافيه</span></h1>
+        <p>
+          القائمة الكاملة لجميع مشروبات القهوة المختصة، الماتشا، المشروبات المنعشة، الحلويات البلجيكية الفاخرة، وبوكسات الجمعات.
+        </p>
+        <div class="hero-actions">
+          <a href="#menu" class="btn-primary">تصفح المنيو الكامل (21 صنف)</a>
+          <a href="#gift-qr" class="btn-secondary">🎁 هدية كل 6 طلبات</a>
+        </div>
+      </div>
+
+      <div class="hero-logo-card">
+        <div class="raa-sticker">
+          <span class="raa-sticker-text">راء</span>
+        </div>
+        <br />
+        <div class="raa-sub-sticker">قهوة مختصة</div>
+
+        <div class="hero-stats">
+          <div><strong>14</strong><span>مشروبات</span></div>
+          <div><strong>5</strong><span>حلويات</span></div>
+          <div><strong>2</strong><span>بوكسات</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Loyalty QR Code Gift Section -->
+  <section class="loyalty-section" id="gift-qr">
+    <div class="loyalty-card">
+      <div class="qr-wrapper">
+        <div class="qr-frame">
+          <div id="qrcodeBox"></div>
+        </div>
+        <a class="qr-direct-link" href="https://loyapro.com/c/NTgzOA==?referredby=XS7lXgDomE2wV" target="_blank" rel="noopener noreferrer">
+          فتح رابط الهدية مباشرة ↗
+        </a>
+      </div>
+
+      <div class="loyalty-content">
+        <div class="loyalty-badge">🎁 برنامج الولاء من راء</div>
+
+        <div class="loyalty-headline-row">
+          <h2>امسح الكود لتتلقى هدية كل 6 طلبات</h2>
+          <button type="button" class="info-exclaim-btn" onclick="toggleTerms()" aria-label="شروط الاستخدام" title="شروط الاستخدام">!</button>
+          <span class="info-exclaim-hint" onclick="toggleTerms()">شروط الاستخدام</span>
+        </div>
+
+        <p class="loyalty-sub">
+          وجّه كاميرا جوالك نحو الباركود عند كل زيارة لتحصيل نقاطك والحصول على هديتك بعد 6 طلبات.
+        </p>
+
+        <!-- Terms & Conditions Box -->
+        <div class="terms-box" id="termsBox">
+          <div class="terms-header">
+            <strong>⚠️ شروط الاستخدام</strong>
+            <button type="button" class="terms-close" onclick="toggleTerms()">&times;</button>
+          </div>
+          <ul class="terms-list">
+            <li>1- يمكنك استعمال رقم هاتفك مرة كل ساعتين</li>
+            <li>2- يمنع اصدار فاتورتين بأستعمال رقمين مختلفين</li>
+          </ul>
+          <div class="terms-note">
+            وما تبقى من شروط استفسر الموظفين في الفرع
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Menu Section -->
+  <main class="menu-section" id="menu">
+    <div class="section-header">
+      <span class="section-tag">FULL MENU</span>
+      <h2>منيو راء كافيه الكامل</h2>
+      <p>جميع المشروبات الساخنة والباردة، الحلويات، والبوكسات في مكان واحد</p>
+    </div>
+
+    <div class="menu-controls">
+      <div class="filter-tabs">
+        <button class="tab-btn active" data-filter="all" onclick="filterMenu('all')">الكل (21)</button>
+        <button class="tab-btn" data-filter="drinks" onclick="filterMenu('drinks')">المشروبات ☕ (14)</button>
+        <button class="tab-btn" data-filter="sweets" onclick="filterMenu('sweets')">الحلويات 🍪 (5)</button>
+        <button class="tab-btn" data-filter="boxes" onclick="filterMenu('boxes')">البوكسات 📦 (2)</button>
+        <button class="tab-btn" data-filter="best" onclick="filterMenu('best')">الأكثر مبيعاً ⭐</button>
+      </div>
+
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.3-4.3"></path>
+        </svg>
+        <input type="text" id="searchInput" placeholder="ابحث عن مشروب، حلى، أو بوكس..." oninput="renderMenu()" />
+      </div>
+    </div>
+
+    <div class="category-group" id="drinks-section">
+      <div class="category-banner">
+        <h3>☕ قائمة المشروبات والقهوة المختصة</h3>
+        <span class="en-label">RAA CAFE DRINK MENU</span>
+      </div>
+      <div class="menu-grid" id="drinksGrid"></div>
+    </div>
+
+    <div class="category-group" id="sweets-section">
+      <div class="category-banner">
+        <h3>🍰 قائمة الحلويات</h3>
+        <span class="en-label">RAA SWEET MENU</span>
+      </div>
+      <div class="menu-grid" id="sweetsGrid"></div>
+    </div>
+
+    <div class="category-group" id="boxes-section">
+      <div class="category-banner">
+        <h3>📦 بوكسات الجمعات</h3>
+        <span class="en-label">RAA GATHERING BOXES</span>
+      </div>
+      <div class="menu-grid" id="boxesGrid"></div>
+    </div>
+  </main>
+
+  <section class="features-strip" id="about">
+    <div class="features-grid">
+      <div class="feature-box">
+        <div class="feature-icon">☕</div>
+        <h4>بن مختص محضر بعناية</h4>
+        <p>إسبرسو، فلات وايت، كورتادو، أمريكانو، وقهوة مقطرة V60 عادية أو اكسترا.</p>
+      </div>
+      <div class="feature-box">
+        <div class="feature-icon">🍪</div>
+        <h4>حلويات بلجيكية فاخرة</h4>
+        <p>تشيز بيكان، بودنق كوكيز، بودنق براونيز، براونيز وكوكيز بالشوكولاتة البلجيكية.</p>
+      </div>
+      <div class="feature-box">
+        <div class="feature-icon">📦</div>
+        <h4>بوكسات للمناسبات والجمعات</h4>
+        <p>بوكس القهوة وبوكس الايس تي توت كركديه لجمعاتكم مع الأهل والأصدقاء.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>جميع الحقوق محفوظة &copy; 2026 <strong>raa web | راء قهوة مختصة</strong></p>
+  </footer>
+
+  <div class="drawer-overlay" id="drawerOverlay" onclick="toggleCart()"></div>
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="drawer-header">
+      <h3>🛒 سلة طلباتك</h3>
+      <button class="close-drawer" onclick="toggleCart()">&times;</button>
+    </div>
+    <div class="drawer-body" id="cartBody"></div>
+    <div class="drawer-footer">
+      <div class="total-row">
+        <span>الإجمالي:</span>
+        <strong id="cartTotal">0.00 ر.س</strong>
+      </div>
+      <button class="checkout-btn" onclick="submitOrder()">تأكيد ونسخ ملخص الطلب</button>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast">تمت الإضافة إلى السلة ✓</div>
+
+  <script>
+    const LOYALTY_URL = "https://loyapro.com/c/NTgzOA==?referredby=XS7lXgDomE2wV";
+
+    function renderQrCode() {
+      const box = document.getElementById("qrcodeBox");
+      box.innerHTML = "";
+      if (typeof QRCode !== "undefined") {
+        new QRCode(box, {
+          text: LOYALTY_URL,
+          width: 172,
+          height: 172,
+          colorDark: "#000000",
+          colorLight: "#ffffff",
+          correctLevel: QRCode.CorrectLevel.M
+        });
+      } else {
+        const img = document.createElement("img");
+        img.src = "https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=" + encodeURIComponent(LOYALTY_URL);
+        img.alt = "امسح الكود لتتلقى هدية كل 6 طلبات";
+        box.appendChild(img);
+      }
+    }
+
+    function toggleTerms() {
+      document.getElementById("termsBox").classList.toggle("show");
+    }
+
+    const menuItems = [
+      { id: 1, name: "قهوة اليوم", category: "drinks", price: 5.80, best: true, hasTemp: true, calories: "50 سعرة", desc: "قهوة سوداء طازجة محضرة يومياً من محاصيل مختصة (حار أو بارد).", type: "hotCup" },
+      { id: 2, name: "قهوة اليوم (حجم اكسترا)", category: "drinks", price: 8.80, best: false, hasTemp: true, calories: "65 سعرة", desc: "حجم أكبر من قهوة اليوم المختصة بنكهتها الغنية والمنعشة.", type: "tallColdCup" },
+      { id: 3, name: "أمريكانو", category: "drinks", price: 5.80, best: false, hasTemp: true, calories: "65 سعرة", desc: "قهوة أمريكانو سادة غنية ومعتدلة القوة لمحبي القهوة الصافية.", type: "hotCup" },
+      { id: 4, name: "إسبرسو", category: "drinks", price: 6.00, best: false, hasTemp: false, calories: "10 سعرات", desc: "شوت إسبرسو ساخن مركز بقوام كريمي وطعم قهوة أصيل.", type: "espressoCup" },
+      { id: 5, name: "لاتيه", category: "drinks", price: 8.80, best: false, hasTemp: true, calories: "170 سعرة", desc: "قهوة الإسبريسو مع الحليب بنكهة ناعمة ومتوازنة (حار أو بارد).", type: "hotCup" },
+      { id: 6, name: "فلات وايت", category: "drinks", price: 8.80, best: false, hasTemp: false, calories: "140 سعرة", desc: "دبل شوت إسبرسو مع حليب مبخر بقوام مخملي ناعم.", type: "hotCup" },
+      { id: 7, name: "كورتادو", category: "drinks", price: 8.80, best: false, hasTemp: false, calories: "90 سعرة", desc: "توازن مثالي بين الإسبريسو المركز والحليب الدافئ.", type: "espressoCup" },
+      { id: 8, name: "سبانش لاتيه", category: "drinks", price: 9.80, best: false, hasTemp: true, calories: "225 سعرة", desc: "إسبريسو مع الحليب الطازج والحليب المكثف المحلى (حار أو بارد).", type: "tallColdCup" },
+      { id: 9, name: "V60 قهوة مقطرة", category: "drinks", price: 9.80, best: false, hasTemp: true, calories: "15 سعرة", desc: "قهوة إثيوبية مقطرة يدوياً تبرز إيحاءات الفواكه والزهور.", type: "hotCup" },
+      { id: 10, name: "قهوة مقطرة اكسترا (V60)", category: "drinks", price: 12.80, best: false, hasTemp: true, calories: "20 سعرة", desc: "حجم اكسترا من القهوة المقطرة بعناية من أجود أنواع البن المختص.", type: "tallColdCup" },
+      { id: 11, name: "ماتشا فانيلا", category: "drinks", price: 11.80, best: true, hasTemp: false, calories: "180 سعرة", desc: "ماتشا فاخرة مخفوقة بعناية مع الحليب الكريمي ولمسة فانيلا مثلجة.", type: "matchaCup" },
+      { id: 12, name: "ايس تي", category: "drinks", price: 8.80, best: true, hasTemp: false, calories: "70 سعرة", desc: "شاي مثلج منعش بنكهة التوت والكركديه البارد.", type: "iceCup" },
+      { id: 13, name: "موهيتو", category: "drinks", price: 8.80, best: false, hasTemp: false, calories: "160 سعرة", desc: "صودا منعشة ممزوجة بنكهة الفراولة والنعناع والليمون.", type: "tallColdCup" },
+      { id: 14, name: "ماء (نوفا)", category: "drinks", price: 1.00, best: false, hasTemp: false, calories: "0 سعرة", desc: "عبوة مياه معدنية نقية مبردة.", type: "water" },
+      { id: 15, name: "براونيز بلجيكي", category: "sweets", price: 6.80, best: false, calories: "140 سعرة", desc: "براونيز غني بالشوكولاتة البلجيكية، قوام رطب وطعم لا يقاوم.", type: "brownie" },
+      { id: 16, name: "كوكيز بالجيكي", category: "sweets", price: 6.80, best: false, calories: "120 سعرة", desc: "كوكيز طازج هش من الأطراف ومحشو بالشوكولاتة البلجيكية الذائبة.", type: "cookie" },
+      { id: 17, name: "بودنق كوكيز", category: "sweets", price: 9.80, best: false, calories: "220 سعرة", desc: "طبقات كوكيز دافئة بقوام كريمي ناعم يشبه البودينق وغني بالشوكولاتة.", type: "pudding" },
+      { id: 18, name: "بودينق براونيز", category: "sweets", price: 9.80, best: false, calories: "360 سعرة", desc: "قطع براونيز بالشوكولاتة البلجيكية ممزوجة بصوص البودينق الكريمي الفاخر.", type: "puddingBrownie" },
+      { id: 19, name: "تشيز بيكان", category: "sweets", price: 13.80, best: true, calories: "170 سعرة", desc: "تشيز كيك كريمي بقاعدة بسكويت مقرمشة مغطى بالكراميل وقطع البيكان.", type: "pecanBox" },
+      { id: 20, name: "بوكس القهوة", category: "boxes", price: 45.00, best: false, hasTemp: true, calories: "120 سعرة", desc: "صندوق مثالي للجمعات يحتوي على قهوة اليوم المختصة مع 6 أكواب.", type: "coffeeBox" },
+      { id: 21, name: "بوكس ايس تي توت كركديه", category: "boxes", price: 45.00, best: false, calories: "350 سعرة", desc: "بوكس مشروب ايس تي توت كركديه المثلج المنعش مع 6 أكواب للمشاركة.", type: "iceTeaBox" }
+    ];
+
+    let currentFilter = "all";
+    let selectedTemp = {};
+    let cart = [];
+
+    menuItems.forEach(item => { if (item.hasTemp) selectedTemp[item.id] = "بارد"; });
+
+    function setTemp(id, temp) { selectedTemp[id] = temp; renderMenu(); }
+
+    function getIllustrationSVG(type) {
+      switch (type) {
+        case "hotCup": return `<svg width="92" height="106" viewBox="0 0 100 115"><ellipse cx="50" cy="105" rx="28" ry="5" fill="rgba(94,35,17,0.12)"/><path d="M22 25 L78 25 L70 100 C70 103 30 103 30 100 Z" fill="#7DD3EC" stroke="#5E2311" stroke-width="2.5"/><ellipse cx="50" cy="25" rx="28" ry="7" fill="#5E2311"/><ellipse cx="50" cy="25" rx="23" ry="5" fill="#3B1408"/><text x="50" y="69" text-anchor="middle" fill="#5E2311" font-weight="900" font-size="18" font-family="Cairo">راء</text></svg>`;
+        case "espressoCup": return `<svg width="92" height="98" viewBox="0 0 100 105"><ellipse cx="50" cy="92" rx="28" ry="5" fill="rgba(94,35,17,0.12)"/><path d="M20 40 L80 40 L72 86 C72 90 28 90 28 86 Z" fill="#7DD3EC" stroke="#5E2311" stroke-width="2.5"/><ellipse cx="50" cy="40" rx="30" ry="8" fill="#FFF" stroke="#5E2311" stroke-width="2"/><ellipse cx="50" cy="41" rx="24" ry="5.5" fill="#4A1A0C"/><text x="50" y="71" text-anchor="middle" fill="#5E2311" font-weight="900" font-size="17" font-family="Cairo">راء</text></svg>`;
+        case "iceCup": return `<svg width="92" height="106" viewBox="0 0 100 115"><ellipse cx="50" cy="105" rx="26" ry="5" fill="rgba(94,35,17,0.12)"/><path d="M24 30 L76 30 L69 100 C69 103 31 103 31 100 Z" fill="#7DD3EC" stroke="#5E2311" stroke-width="2.5"/><ellipse cx="50" cy="30" rx="26" ry="6" fill="#B52B49"/><rect x="38" y="24" width="10" height="8" rx="2" fill="#E2F6FC" opacity="0.8"/><rect x="53" y="25" width="9" height="7" rx="2" fill="#E2F6FC" opacity="0.8"/><text x="50" y="72" text-anchor="middle" fill="#5E2311" font-weight="900" font-size="18" font-family="Cairo">راء</text></svg>`;
+        case "tallColdCup": return `<svg width="88" height="110" viewBox="0 0 100 120"><ellipse cx="50" cy="112" rx="24" ry="4.5" fill="rgba(94,35,17,0.12)"/><path d="M28 24 L72 24 L66 106 C66 109 34 109 34 106 Z" fill="#F9E7D2" stroke="#5E2311" stroke-width="2.2"/><path d="M31 62 L69 62 L66 106 C66 109 34 109 34 106 Z" fill="#D5734E" opacity="0.65"/><path d="M25 24 Q50 16 75 24 Z" fill="#E2F6FC" stroke="#5E2311" stroke-width="2"/><rect x="48" y="6" width="4.5" height="22" rx="2" fill="#5E2311"/><text x="50" y="76" text-anchor="middle" fill="#7DD3EC" font-weight="900" font-size="18" font-family="Cairo">راء</text></svg>`;
+        case "matchaCup": return `<svg width="88" height="110" viewBox="0 0 100 120"><ellipse cx="50" cy="112" rx="24" ry="4.5" fill="rgba(94,35,17,0.12)"/><path d="M28 24 L72 24 L66 106 C66 109 34 109 34 106 Z" fill="#6BBF73" stroke="#5E2311" stroke-width="2.2"/><path d="M25 24 Q50 16 75 24 Z" fill="#E2F6FC" stroke="#5E2311" stroke-width="2"/><rect x="48" y="6" width="4.5" height="22" rx="2" fill="#5E2311"/><rect x="36" y="40" width="11" height="11" rx="2" fill="#FFF" opacity="0.4"/><text x="50" y="76" text-anchor="middle" fill="#E2F6FC" font-weight="900" font-size="18" font-family="Cairo">راء</text></svg>`;
+        case "water": return `<svg width="75" height="108" viewBox="0 0 90 120"><ellipse cx="45" cy="110" rx="20" ry="4" fill="rgba(94,35,17,0.12)"/><rect x="36" y="14" width="18" height="9" rx="2" fill="#1F88C9"/><path d="M36 23 L26 40 L26 104 C26 108 64 108 64 104 L64 40 L54 23 Z" fill="#CFEFFC" stroke="#2D7DA8" stroke-width="2.2"/><rect x="26" y="54" width="38" height="26" fill="#2196F3" opacity="0.75"/><text x="45" y="71" text-anchor="middle" fill="#FFF" font-weight="800" font-size="11" font-family="Cairo">مياه</text></svg>`;
+        case "brownie": return `<svg width="96" height="102" viewBox="0 0 110 110"><rect x="26" y="18" width="58" height="58" rx="8" fill="#4A1E10" stroke="#3B1408" stroke-width="2.5"/><circle cx="42" cy="34" r="6" fill="#C89F7B"/><circle cx="65" cy="44" r="7" fill="#D9B491"/><path d="M18 65 Q55 44 92 65 L88 96 L22 96 Z" fill="#7DD3EC" stroke="#5E2311" stroke-width="2.2"/><text x="55" y="84" text-anchor="middle" fill="#C97A2B" font-weight="900" font-size="17" font-family="Cairo">راء</text></svg>`;
+        case "cookie": return `<svg width="100" height="100" viewBox="0 0 110 110"><ellipse cx="55" cy="95" rx="36" ry="6" fill="rgba(94,35,17,0.14)"/><ellipse cx="55" cy="70" rx="34" ry="16" fill="#D59A5A" stroke="#5E2311" stroke-width="2.2"/><ellipse cx="55" cy="44" rx="32" ry="17" fill="#E3AB6D" stroke="#5E2311" stroke-width="2.2"/><path d="M35 48 Q55 68 75 48 Q72 82 55 86 Q38 82 35 48 Z" fill="#4E2110"/><circle cx="42" cy="38" r="3.5" fill="#4E2110"/><circle cx="66" cy="40" r="4" fill="#4E2110"/></svg>`;
+        case "pudding": return `<svg width="92" height="104" viewBox="0 0 100 110"><ellipse cx="50" cy="100" rx="26" ry="5" fill="rgba(94,35,17,0.12)"/><path d="M24 34 L76 34 L69 94 C69 98 31 98 31 94 Z" fill="#FFF" stroke="#5E2311" stroke-width="2.3"/><path d="M30 82 L70 82 L69 94 C69 98 31 98 31 94 Z" fill="#C97A2B"/><ellipse cx="50" cy="34" rx="26" ry="8" fill="#6E351B"/><path d="M34 34 Q50 48 66 34" fill="#D59A5A"/><text x="50" y="68" text-anchor="middle" fill="#C97A2B" font-weight="900" font-size="16" font-family="Cairo">راء</text></svg>`;
+        case "puddingBrownie": return `<svg width="92" height="104" viewBox="0 0 100 110"><ellipse cx="50" cy="100" rx="26" ry="5" fill="rgba(94,35,17,0.12)"/><path d="M24 34 L76 34 L69 94 C69 98 31 98 31 94 Z" fill="#FFF" stroke="#5E2311" stroke-width="2.3"/><path d="M30 82 L70 82 L69 94 C69 98 31 98 31 94 Z" fill="#4A1E10"/><ellipse cx="50" cy="34" rx="26" ry="8" fill="#3B1408"/><rect x="40" y="25" width="12" height="10" rx="2" fill="#6E351B" transform="rotate(-10 40 25)"/><rect x="52" y="27" width="11" height="9" rx="2" fill="#4A1E10" transform="rotate(12 52 27)"/><text x="50" y="68" text-anchor="middle" fill="#5E2311" font-weight="900" font-size="16" font-family="Cairo">راء</text></svg>`;
+        case "pecanBox": return `<svg width="106" height="102" viewBox="0 0 120 110"><rect x="20" y="42" width="80" height="46" rx="8" fill="#C97A2B" stroke="#5E2311" stroke-width="2.4"/><rect x="27" y="48" width="66" height="30" rx="5" fill="#F6E0B5"/><ellipse cx="45" cy="63" rx="8" ry="5" fill="#7A3A18"/><ellipse cx="64" cy="60" rx="9" ry="5" fill="#7A3A18"/><ellipse cx="78" cy="65" rx="7" ry="4" fill="#7A3A18"/><path d="M20 42 L55 18 L100 28 L88 42 Z" fill="#7DD3EC" stroke="#5E2311" stroke-width="2.2"/><text x="60" y="34" text-anchor="middle" fill="#C97A2B" font-weight="900" font-size="12" font-family="Cairo">راء</text></svg>`;
+        case "coffeeBox": return `<svg width="112" height="105" viewBox="0 0 130 115"><ellipse cx="65" cy="105" rx="46" ry="6" fill="rgba(94,35,17,0.12)"/><rect x="22" y="34" width="62" height="62" rx="10" fill="#7DD3EC" stroke="#5E2311" stroke-width="2.5"/><path d="M40 34 C40 20 66 20 66 34" fill="none" stroke="#5E2311" stroke-width="3.5"/><text x="53" y="70" text-anchor="middle" fill="#5E2311" font-weight="900" font-size="18" font-family="Cairo">راء</text><path d="M90 54 L112 54 L109 94 L93 94 Z" fill="#FAD689" stroke="#5E2311" stroke-width="2"/><path d="M94 46 L116 46 L113 86 L97 86 Z" fill="#7DD3EC" stroke="#5E2311" stroke-width="2"/></svg>`;
+        case "iceTeaBox": return `<svg width="112" height="105" viewBox="0 0 130 115"><ellipse cx="65" cy="105" rx="46" ry="6" fill="rgba(94,35,17,0.12)"/><rect x="22" y="34" width="62" height="62" rx="10" fill="#B52B49" stroke="#5E2311" stroke-width="2.5"/><path d="M40 34 C40 20 66 20 66 34" fill="none" stroke="#5E2311" stroke-width="3.5"/><text x="53" y="70" text-anchor="middle" fill="#FAD689" font-weight="900" font-size="18" font-family="Cairo">راء</text><path d="M90 54 L112 54 L109 94 L93 94 Z" fill="#7DD3EC" stroke="#5E2311" stroke-width="2"/><ellipse cx="101" cy="54" rx="11" ry="3.5" fill="#B52B49"/></svg>`;
+      }
+    }
+
+    function createCardHTML(item) {
+      const tempChoice = selectedTemp[item.id] || "بارد";
+      return `
+        <article class="menu-card">
+          ${item.best ? `<div class="best-badge">⭐ Best الأكثر طلباً</div>` : ""}
+          ${item.calories ? `<div class="cal-badge">${item.calories}</div>` : ""}
+          <div class="item-visual">${getIllustrationSVG(item.type)}</div>
+          <div class="item-info">
+            <h4>${item.name}</h4>
+            <p>${item.desc}</p>
+          </div>
+          ${item.hasTemp ? `
+            <div class="temp-selector">
+              <button type="button" class="temp-pill ${tempChoice === 'حار' ? 'active-hot' : ''}" onclick="setTemp(${item.id}, 'حار')">🔥 حار</button>
+              <button type="button" class="temp-pill ${tempChoice === 'بارد' ? 'active-cold' : ''}" onclick="setTemp(${item.id}, 'بارد')">🧊 بارد</button>
+            </div>
+          ` : ""}
+          <div class="item-footer">
+            <div class="price-tag">
+              <strong>${item.price.toFixed(2)}</strong>
+              <span>ر.س</span>
+            </div>
+            <button class="add-btn" onclick="addToCart(${item.id})">+ إضافة</button>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderMenu() {
+      const query = document.getElementById("searchInput").value.trim().toLowerCase();
+      const filtered = menuItems.filter(item => {
+        const matchesSearch = item.name.toLowerCase().includes(query) || item.desc.toLowerCase().includes(query);
+        if (!matchesSearch) return false;
+        if (currentFilter === "drinks") return item.category === "drinks";
+        if (currentFilter === "sweets") return item.category === "sweets";
+        if (currentFilter === "boxes") return item.category === "boxes";
+        if (currentFilter === "best") return item.best === true;
+        return true;
+      });
+
+      const drinks = filtered.filter(i => i.category === "drinks");
+      const sweets = filtered.filter(i => i.category === "sweets");
+      const boxes = filtered.filter(i => i.category === "boxes");
+
+      document.getElementById("drinks-section").style.display = drinks.length ? "block" : "none";
+      document.getElementById("sweets-section").style.display = sweets.length ? "block" : "none";
+      document.getElementById("boxes-section").style.display = boxes.length ? "block" : "none";
+
+      document.getElementById("drinksGrid").innerHTML = drinks.map(createCardHTML).join("");
+      document.getElementById("sweetsGrid").innerHTML = sweets.map(createCardHTML).join("");
+      document.getElementById("boxesGrid").innerHTML = boxes.map(createCardHTML).join("");
+    }
+
+    function filterMenu(filter) {
+      currentFilter = filter;
+      document.querySelectorAll(".tab-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.filter === filter));
+      renderMenu();
+    }
+
+    function addToCart(id) {
+      const item = menuItems.find(i => i.id === id);
+      const tempLabel = item.hasTemp ? ` (${selectedTemp[id]})` : "";
+      const cartKey = `${id}-${tempLabel}`;
+      const existing = cart.find(c => c.cartKey === cartKey);
+      if (existing) existing.qty += 1;
+      else cart.push({ ...item, cartKey, displayName: item.name + tempLabel, qty: 1 });
+      updateCartUI();
+      showToast(`تمت إضافة "${item.name}${tempLabel}" للسلة ✓`);
+    }
+
+    function changeQty(cartKey, delta) {
+      const idx = cart.findIndex(c => c.cartKey === cartKey);
+      if (idx === -1) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+      const totalPrice = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      document.getElementById("cartCount").textContent = totalQty;
+      document.getElementById("cartTotal").textContent = `${totalPrice.toFixed(2)} ر.س`;
+
+      const bodyEl = document.getElementById("cartBody");
+      if (cart.length === 0) {
+        bodyEl.innerHTML = `<div class="empty-cart"><span>☕</span><p>سلة طلباتك فارغة حالياً<br>اختر مشروبك أو حلاك المفضل من المنيو</p></div>`;
+        return;
+      }
+
+      bodyEl.innerHTML = cart.map(item => `
+        <div class="cart-item">
+          <div class="cart-item-info">
+            <h5>${item.displayName}</h5>
+            <span>${(item.price * item.qty).toFixed(2)} ر.س</span>
+          </div>
+          <div class="qty-controls">
+            <button class="qty-btn" onclick="changeQty('${item.cartKey}', -1)">-</button>
+            <strong>${item.qty}</strong>
+            <button class="qty-btn" onclick="changeQty('${item.cartKey}', 1)">+</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function toggleCart() {
+      document.getElementById("cartDrawer").classList.toggle("open");
+      document.getElementById("drawerOverlay").classList.toggle("open");
+    }
+
+    function submitOrder() {
+      if (cart.length === 0) { showToast("السلة فارغة، أضف منتجات أولاً!"); return; }
+      const total = cart.reduce((sum, i) => sum + i.price * i.qty, 0).toFixed(2);
+      const summary = "طلب جديد من raa web (راء كافيه):\n" +
+        cart.map(i => `- ${i.displayName} × ${i.qty} (${(i.price * i.qty).toFixed(2)} ر.س)`).join("\n") +
+        `\nالإجمالي: ${total} ر.س`;
+      if (navigator.clipboard) navigator.clipboard.writeText(summary);
+      showToast("تم نسخ ملخص طلبك بنجاح! ✓");
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2400);
+    }
+
+    renderQrCode();
+    renderMenu();
+    updateCartUI();
+  </script>
+</body>
+</html>

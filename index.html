@@ -3,667 +3,461 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>raa web | راء قهوة مختصة - شتاء راء ❄️</title>
+  <title>raa web | راء قهوة مختصة — شتاء راء</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <style>
     :root {
       --espresso: #5E2311;
-      --espresso-dark: #3B1408;
-      --winter-night: #1F3A4D;
-      --winter-frost: #EBF5FA;
-      --winter-ice: #BBE4F7;
+      --espresso-deep: #2B0F07;
+      --winter-night: #172E3F;
+      --winter-frost: #EEF6FA;
+      --winter-ice: #BCE4F7;
       --caramel: #C97A2B;
-      --caramel-light: #DC8E3D;
+      --caramel-bright: #DF8E3A;
       --gold-cream: #FAD689;
-      --gold-soft: #FCE8BA;
+      --gold-soft: #FDF0CF;
       --sky-cup: #7DD3EC;
-      --sky-light: #E2F6FC;
-      --bg-cream: #F3F8FB;
-      --card-bg: #FFFFFF;
-      --text-main: #3A180D;
-      --text-muted: #6C5852;
-      --shadow-sm: 0 6px 20px rgba(31, 58, 77, 0.08);
-      --shadow-md: 0 14px 35px rgba(31, 58, 77, 0.16);
-      --radius-lg: 24px;
+      --sky-light: #E4F6FC;
+      --text-main: #2A120A;
+      --text-muted: #6E5B53;
+      --border-ice: rgba(163, 214, 240, 0.55);
+      --shadow-xs: 0 2px 10px rgba(23, 46, 63, 0.05);
+      --shadow-sm: 0 10px 30px rgba(23, 46, 63, 0.08);
+      --shadow-lg: 0 24px 55px rgba(23, 46, 63, 0.16);
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
-
     body {
-      font-family: 'Cairo', 'Tajawal', sans-serif;
-      background: linear-gradient(180deg, #EAF4FA 0%, #FBF6EE 45%, #F4EFE8 100%);
-      color: var(--text-main);
-      line-height: 1.6;
-      overflow-x: hidden;
+      font-family: 'IBM Plex Sans Arabic', 'Cairo', sans-serif;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(125, 211, 236, 0.22) 0%, transparent 38%),
+        radial-gradient(circle at 88% 22%, rgba(250, 214, 137, 0.22) 0%, transparent 40%),
+        linear-gradient(180deg, #E8F3F9 0%, #FBF7F0 42%, #F4EFE6 100%);
+      color: var(--text-main); line-height: 1.65; overflow-x: hidden; min-height: 100vh;
     }
-
-    /* Falling Snow Canvas */
-    #snowCanvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 999;
-    }
-
+    h1, h2, h3, h4 { font-family: 'Cairo', 'IBM Plex Sans Arabic', sans-serif; }
+    #snowCanvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 999; transition: opacity 0.4s; }
     ::-webkit-scrollbar { width: 8px; }
     ::-webkit-scrollbar-track { background: var(--winter-frost); }
-    ::-webkit-scrollbar-thumb { background: var(--caramel); border-radius: 10px; }
+    ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, var(--caramel), var(--espresso)); border-radius: 10px; }
 
-    /* Header */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: linear-gradient(90deg, rgba(31, 58, 77, 0.96), rgba(59, 20, 8, 0.96));
-      backdrop-filter: blur(12px);
-      border-bottom: 2px solid rgba(187, 228, 247, 0.3);
-      padding: 12px 5%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-
-    .brand-mini {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      text-decoration: none;
-    }
-
-    .brand-badge {
-      background: var(--gold-cream);
-      color: var(--espresso);
-      font-weight: 900;
-      font-size: 1.35rem;
-      padding: 4px 14px;
-      border-radius: 14px;
-      box-shadow: 0 4px 12px rgba(250, 214, 137, 0.3);
-      line-height: 1.3;
-    }
-
+    /* Navbar */
+    header { position: sticky; top: 0; z-index: 100; background: rgba(23, 46, 63, 0.9); backdrop-filter: blur(18px); border-bottom: 1px solid rgba(188, 228, 247, 0.22); padding: 10px 5%; }
+    .header-inner { max-width: 1260px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand-mini { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .brand-emblem { width: 48px; height: 48px; border-radius: 15px; background: linear-gradient(145deg, #2D1810, #1B2732); border: 1.5px solid rgba(250, 214, 137, 0.5); display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 18px rgba(0,0,0,0.25); padding: 4px; flex-shrink: 0; }
     .brand-title { display: flex; flex-direction: column; }
-    .brand-title strong { color: var(--gold-cream); font-size: 1.05rem; font-weight: 800; }
-    .brand-title span { color: var(--sky-cup); font-size: 0.72rem; letter-spacing: 1.2px; font-weight: 800; text-transform: uppercase; }
+    .brand-title strong { color: var(--gold-cream); font-family: 'Cairo', sans-serif; font-size: 1.08rem; font-weight: 800; line-height: 1.2; }
+    .brand-title span { color: var(--sky-cup); font-size: 0.72rem; letter-spacing: 1.6px; font-weight: 700; }
 
-    nav { display: flex; align-items: center; gap: 20px; }
-    nav a { color: #EEF7FC; text-decoration: none; font-weight: 700; font-size: 0.93rem; transition: color 0.25s; }
-    nav a:hover { color: var(--gold-cream); }
+    nav { display: flex; align-items: center; gap: 4px; }
+    nav a { color: rgba(255,255,255,0.88); text-decoration: none; font-weight: 600; font-size: 0.88rem; padding: 7px 12px; border-radius: 50px; transition: 0.25s; }
+    nav a:hover { color: var(--gold-cream); background: rgba(255,255,255,0.08); }
 
-    .cart-btn {
-      background: linear-gradient(135deg, var(--gold-cream), #F3BE58);
-      color: var(--espresso-dark);
-      border: none;
-      padding: 10px 18px;
-      border-radius: 50px;
-      font-family: inherit;
-      font-weight: 800;
-      font-size: 0.92rem;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      box-shadow: 0 4px 15px rgba(250, 214, 137, 0.3);
-      transition: transform 0.2s, box-shadow 0.2s;
-    }
-    .cart-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(250, 214, 137, 0.45); }
+    .header-actions { display: flex; align-items: center; gap: 10px; }
+    .snow-toggle-btn { background: rgba(188,228,247,0.12); border: 1px solid rgba(188,228,247,0.3); color: #E4F6FC; width: 40px; height: 40px; border-radius: 50%; cursor: pointer; font-size: 1.05rem; transition: 0.25s; }
+    .snow-toggle-btn:hover { background: rgba(188,228,247,0.24); transform: rotate(20deg); }
+    .snow-toggle-btn.off { opacity: 0.45; }
 
-    .cart-count {
-      background: var(--espresso);
-      color: var(--gold-cream);
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.78rem;
-      font-weight: 800;
-    }
+    .cart-btn { background: linear-gradient(135deg, var(--gold-cream), #EBB553); color: var(--espresso-deep); border: none; padding: 9px 18px; border-radius: 50px; font-family: inherit; font-weight: 700; font-size: 0.9rem; cursor: pointer; display: flex; align-items: center; gap: 9px; box-shadow: 0 6px 20px rgba(250,214,137,0.28); transition: 0.25s; }
+    .cart-btn:hover { transform: translateY(-2px); }
+    .cart-btn.bump { animation: bump 0.35s var(--ease-out); }
+    @keyframes bump { 0%,100%{transform:scale(1)} 50%{transform:scale(1.08)} }
+    .cart-count { background: var(--espresso); color: var(--gold-cream); min-width: 22px; height: 22px; padding: 0 6px; border-radius: 50px; display: inline-flex; align-items: center; justify-content: center; font-size: 0.78rem; font-weight: 700; }
 
-    /* Hero Winter Theme */
-    .hero {
-      position: relative;
-      background: radial-gradient(circle at top left, #284C63 0%, #5E2311 48%, #B9691E 100%);
-      color: #FFF9EE;
-      padding: 64px 5% 82px;
-      overflow: hidden;
-      border-bottom-left-radius: 42px;
-      border-bottom-right-radius: 42px;
-      box-shadow: var(--shadow-md);
-      border-bottom: 4px solid rgba(187, 228, 247, 0.45);
-    }
+    /* Hero */
+    .hero { position: relative; background: radial-gradient(circle at 18% 20%, rgba(125,211,236,0.22) 0%, transparent 45%), radial-gradient(circle at 85% 80%, rgba(201,122,43,0.42) 0%, transparent 50%), linear-gradient(135deg, #172E3F 0%, #3E190C 52%, #9E5418 100%); color: #FFF9EE; padding: 60px 5% 96px; overflow: hidden; border-bottom-left-radius: 48px; border-bottom-right-radius: 48px; box-shadow: var(--shadow-lg); }
+    .hero::before { content: ""; position: absolute; inset: 0; pointer-events: none; background-image: radial-gradient(rgba(255,255,255,0.11) 1px, transparent 1px), radial-gradient(rgba(250,214,137,0.08) 1px, transparent 1px); background-size: 36px 36px, 54px 54px; background-position: 0 0, 18px 18px; }
+    .hero-container { position: relative; z-index: 2; max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: 1.12fr 0.88fr; align-items: center; gap: 48px; }
+    .hero-pill { display: inline-flex; align-items: center; gap: 10px; background: rgba(255,255,255,0.1); border: 1px solid rgba(188,228,247,0.35); color: #EBF7FC; padding: 6px 16px; border-radius: 50px; font-size: 0.85rem; font-weight: 600; margin-bottom: 20px; backdrop-filter: blur(8px); }
+    .hero-pill .pulse-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--sky-cup); animation: pulseRing 2s infinite; }
+    @keyframes pulseRing { 0%{box-shadow:0 0 0 0 rgba(125,211,236,0.7)} 70%{box-shadow:0 0 0 9px rgba(125,211,236,0)} 100%{box-shadow:0 0 0 0 rgba(125,211,236,0)} }
 
-    .hero::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background-image: radial-gradient(rgba(255, 255, 255, 0.16) 1.5px, transparent 1.5px);
-      background-size: 32px 32px;
-      pointer-events: none;
-    }
+    .hero h1 { font-size: clamp(2.15rem, 4.4vw, 3.45rem); font-weight: 900; line-height: 1.22; margin-bottom: 18px; }
+    .hero h1 span { background: linear-gradient(120deg, var(--gold-cream) 0%, #FFEBC2 50%, var(--sky-cup) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero p { font-size: 1.06rem; color: rgba(255,244,226,0.88); max-width: 540px; margin-bottom: 30px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn-primary { background: linear-gradient(135deg, var(--gold-cream), #EBB553); color: var(--espresso-deep); padding: 13px 28px; border-radius: 50px; text-decoration: none; font-weight: 700; font-size: 0.96rem; box-shadow: 0 10px 26px rgba(15,25,35,0.28); transition: 0.28s; }
+    .btn-primary:hover { transform: translateY(-3px); }
+    .btn-secondary { background: rgba(255,255,255,0.08); color: #FFF; padding: 13px 22px; border-radius: 50px; text-decoration: none; font-weight: 600; font-size: 0.95rem; border: 1.5px solid rgba(188,228,247,0.42); backdrop-filter: blur(6px); transition: 0.28s; }
+    .btn-secondary:hover { background: rgba(255,255,255,0.16); border-color: var(--sky-cup); }
 
-    .hero-container {
-      position: relative;
-      z-index: 2;
-      max-width: 1200px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      align-items: center;
-      gap: 40px;
-    }
+    /* Authentic Backlit Sign Showcase */
+    .hero-showcase { background: linear-gradient(155deg, #271E1A 0%, #1B242B 60%, #2C1911 100%); border: 1.5px solid rgba(250,214,137,0.38); border-radius: 34px; padding: 26px 26px 24px; text-align: center; box-shadow: 0 32px 65px rgba(10,14,18,0.55); position: relative; overflow: hidden; }
+    .hero-showcase::before { content: ""; position: absolute; top: 15%; left: 50%; transform: translateX(-50%); width: 240px; height: 180px; background: radial-gradient(circle, rgba(255,210,120,0.24) 0%, transparent 72%); pointer-events: none; }
+    .original-sign-box { position: relative; display: flex; flex-direction: column; align-items: center; padding: 6px 10px 14px; }
+    .original-logo-svg { width: 225px; max-width: 100%; height: auto; display: block; transition: transform 0.4s var(--ease-out); }
+    .hero-showcase:hover .original-logo-svg { transform: scale(1.03); }
+    .sign-subtitle-row { width: 100%; max-width: 255px; display: flex; justify-content: flex-end; margin-top: -12px; padding-left: 6px; }
+    .sign-subtitle-glow { font-family: 'Cairo', sans-serif; font-weight: 900; font-size: 1.18rem; color: #4A1909; padding: 3px 14px; border-radius: 12px; background: radial-gradient(ellipse at center, rgba(255,224,138,0.96) 0%, rgba(250,202,102,0.7) 60%, transparent 100%); text-shadow: 0 0 10px rgba(255,226,140,0.95), 0 0 22px rgba(255,198,92,0.85); }
+    .hero-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 16px; padding-top: 18px; border-top: 1px solid rgba(188,228,247,0.18); }
+    .hero-stat-item { background: rgba(255,255,255,0.05); padding: 10px 8px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.08); }
+    .hero-stat-item strong { display: block; font-family: 'Cairo', sans-serif; font-size: 1.35rem; font-weight: 900; color: var(--sky-cup); line-height: 1.1; }
+    .hero-stat-item span { font-size: 0.8rem; color: rgba(255,244,226,0.85); font-weight: 600; }
 
-    .hero-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(187, 228, 247, 0.16);
-      border: 1px solid rgba(187, 228, 247, 0.5);
-      color: #E8F7FD;
-      padding: 6px 16px;
-      border-radius: 50px;
-      font-size: 0.88rem;
-      font-weight: 700;
-      margin-bottom: 18px;
-      backdrop-filter: blur(6px);
-    }
-
-    .hero h1 {
-      font-size: clamp(2rem, 4.3vw, 3.25rem);
-      font-weight: 900;
-      line-height: 1.25;
-      margin-bottom: 16px;
-      text-shadow: 0 4px 16px rgba(15, 25, 35, 0.4);
-    }
-    .hero h1 span { color: var(--gold-cream); }
-    .hero p { font-size: 1.05rem; color: #F5ECE0; max-width: 550px; margin-bottom: 28px; }
-
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; }
-
-    .btn-primary {
-      background: var(--gold-cream);
-      color: var(--espresso-dark);
-      padding: 13px 28px;
-      border-radius: 50px;
-      text-decoration: none;
-      font-weight: 800;
-      font-size: 1rem;
-      box-shadow: 0 8px 24px rgba(15, 25, 35, 0.28);
-      transition: all 0.25s;
-      border: 2px solid var(--gold-cream);
-    }
-    .btn-primary:hover { background: #fff; border-color: #fff; transform: translateY(-2px); }
-
-    .btn-secondary {
-      background: rgba(31, 58, 77, 0.55);
-      color: #FFF;
-      padding: 13px 26px;
-      border-radius: 50px;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 1rem;
-      border: 2px solid rgba(187, 228, 247, 0.55);
-      transition: all 0.25s;
-    }
-    .btn-secondary:hover { background: rgba(31, 58, 77, 0.85); border-color: var(--sky-cup); }
-
-    .hero-logo-card {
-      background: linear-gradient(145deg, rgba(31, 58, 77, 0.78), rgba(59, 20, 8, 0.85));
-      border: 2px solid rgba(187, 228, 247, 0.45);
-      border-radius: 32px;
-      padding: 36px 28px;
-      text-align: center;
-      box-shadow: 0 24px 50px rgba(18, 26, 36, 0.45);
-      backdrop-filter: blur(8px);
-      position: relative;
-    }
-
-    .winter-flake-corner {
-      position: absolute;
-      top: 16px;
-      left: 18px;
-      font-size: 1.5rem;
-      opacity: 0.85;
-    }
-
-    .raa-sticker {
-      display: inline-block;
-      background: var(--gold-cream);
-      padding: 18px 42px;
-      border-radius: 38px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.3), inset 0 -4px 0 #E5B95E;
-      margin-bottom: 18px;
-      transform: rotate(-2deg);
-      transition: transform 0.3s;
-    }
-    .hero-logo-card:hover .raa-sticker { transform: rotate(0deg) scale(1.03); }
-    .raa-sticker-text { font-size: 4.2rem; font-weight: 900; color: var(--espresso); line-height: 1; display: block; }
-
-    .raa-sub-sticker {
-      display: inline-block;
-      background: var(--gold-cream);
-      color: var(--espresso);
-      font-weight: 800;
-      font-size: 1.15rem;
-      padding: 6px 22px;
-      border-radius: 50px;
-      box-shadow: 0 6px 16px rgba(0,0,0,0.2);
-    }
-
-    .hero-stats {
-      display: flex;
-      justify-content: center;
-      gap: 22px;
-      margin-top: 22px;
-      padding-top: 18px;
-      border-top: 1px dashed rgba(187, 228, 247, 0.35);
-      font-size: 0.86rem;
-      color: var(--gold-soft);
-    }
-    .hero-stats strong { display: block; font-size: 1.15rem; color: var(--sky-cup); }
-
-    /* Loyalty QR Gift Section */
-    .loyalty-section {
-      max-width: 1120px;
-      margin: -34px auto 40px;
-      padding: 0 5%;
-      position: relative;
-      z-index: 10;
-    }
-
-    .loyalty-card {
-      background: linear-gradient(135deg, #FFFFFF 0%, #F1F8FC 50%, #FFF5E2 100%);
-      border: 2.5px solid var(--winter-ice);
-      border-radius: 30px;
-      padding: 28px 32px;
-      box-shadow: 0 18px 42px rgba(31, 58, 77, 0.14);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 32px;
-      flex-wrap: wrap;
-    }
-
-    .qr-wrapper {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-      flex-shrink: 0;
-    }
-
-    .qr-frame {
-      background: #FFFFFF;
-      padding: 15px;
-      border-radius: 22px;
-      border: 2.5px solid var(--winter-night);
-      box-shadow: 0 10px 24px rgba(31, 58, 77, 0.12);
-      width: 206px;
-      height: 206px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    #qrcodeBox {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 100%;
-      height: 100%;
-    }
-
-    #qrcodeBox img,
-    #qrcodeBox canvas {
-      max-width: 100%;
-      max-height: 100%;
-      display: block;
-    }
-
-    .qr-direct-link {
-      font-size: 0.8rem;
-      font-weight: 800;
-      color: var(--winter-night);
-      text-decoration: none;
-      background: var(--sky-light);
-      padding: 4px 12px;
-      border-radius: 50px;
-      border: 1px solid #9BD9EE;
-      transition: background 0.2s;
-    }
+    /* Loyalty VIP Card */
+    .loyalty-section { max-width: 1160px; margin: -48px auto 48px; padding: 0 5%; position: relative; z-index: 10; }
+    .loyalty-card { background: linear-gradient(135deg, rgba(255,255,255,0.97) 0%, #F1F8FC 50%, #FFF6E6 100%); border: 1.5px solid rgba(188,228,247,0.9); border-radius: 32px; padding: 30px 34px; box-shadow: 0 24px 55px rgba(23,46,63,0.14); display: flex; align-items: center; justify-content: space-between; gap: 36px; flex-wrap: wrap; position: relative; overflow: hidden; }
+    .loyalty-card::before { content: ""; position: absolute; top: 0; right: 0; left: 0; height: 5px; background: linear-gradient(90deg, var(--sky-cup), var(--caramel), var(--gold-cream)); }
+    .qr-wrapper { display: flex; flex-direction: column; align-items: center; gap: 12px; flex-shrink: 0; }
+    .qr-frame { background: #FFF; padding: 16px; border-radius: 24px; border: 2px solid rgba(23,46,63,0.14); box-shadow: 0 14px 30px rgba(23,46,63,0.1); width: 210px; height: 210px; display: flex; align-items: center; justify-content: center; position: relative; }
+    .qr-corner { position: absolute; width: 18px; height: 18px; border-color: var(--caramel); border-style: solid; pointer-events: none; }
+    .qr-corner.tl { top: 8px; left: 8px; border-width: 3px 0 0 3px; border-top-left-radius: 8px; }
+    .qr-corner.tr { top: 8px; right: 8px; border-width: 3px 3px 0 0; border-top-right-radius: 8px; }
+    .qr-corner.bl { bottom: 8px; left: 8px; border-width: 0 0 3px 3px; border-bottom-left-radius: 8px; }
+    .qr-corner.br { bottom: 8px; right: 8px; border-width: 0 3px 3px 0; border-bottom-right-radius: 8px; }
+    #qrcodeBox { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; }
+    #qrcodeBox img, #qrcodeBox canvas { max-width: 100%; max-height: 100%; display: block; }
+    .qr-direct-link { font-size: 0.8rem; font-weight: 700; color: var(--winter-night); text-decoration: none; background: var(--sky-light); padding: 6px 14px; border-radius: 50px; border: 1px solid #A4DDF0; transition: 0.2s; }
     .qr-direct-link:hover { background: var(--winter-ice); }
 
     .loyalty-content { flex: 1; min-width: 260px; }
+    .loyalty-badge { display: inline-flex; align-items: center; gap: 6px; background: var(--sky-light); color: #0F5E76; border: 1px solid #AEE5F6; padding: 5px 14px; border-radius: 50px; font-size: 0.82rem; font-weight: 700; margin-bottom: 12px; }
+    .loyalty-headline-row { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; margin-bottom: 10px; }
+    .loyalty-headline-row h2 { font-size: clamp(1.38rem, 2.8vw, 1.9rem); font-weight: 900; color: var(--espresso); line-height: 1.35; }
+    .exclaim-trigger-group { display: inline-flex; align-items: center; gap: 10px; background: rgba(250,214,137,0.26); padding: 5px 5px 5px 14px; border-radius: 50px; border: 1px solid rgba(201,122,43,0.35); cursor: pointer; transition: 0.25s; }
+    .exclaim-trigger-group:hover { background: rgba(250,214,137,0.45); transform: translateY(-1px); }
+    .info-exclaim-btn { width: 38px; height: 38px; border-radius: 50%; border: 2px solid var(--espresso); background: linear-gradient(135deg, var(--gold-cream), #EBB553); color: var(--espresso-deep); font-family: 'Cairo', sans-serif; font-size: 1.35rem; font-weight: 900; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .exclaim-trigger-group:hover .info-exclaim-btn { background: var(--espresso); color: var(--gold-cream); }
+    .info-exclaim-hint { font-size: 0.85rem; font-weight: 700; color: var(--espresso); }
+    .loyalty-sub { color: var(--text-muted); font-size: 0.96rem; margin-bottom: 12px; max-width: 580px; }
 
-    .loyalty-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--sky-light);
-      color: #0F5E76;
-      border: 1px solid #AEE5F6;
-      padding: 4px 14px;
-      border-radius: 50px;
-      font-size: 0.82rem;
-      font-weight: 800;
-      margin-bottom: 12px;
-    }
-
-    .loyalty-headline-row {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 14px;
-      margin-bottom: 10px;
-    }
-
-    .loyalty-headline-row h2 {
-      font-size: clamp(1.35rem, 2.8vw, 1.85rem);
-      font-weight: 900;
-      color: var(--espresso);
-      line-height: 1.35;
-    }
-
-    .info-exclaim-btn {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      border: 2.5px solid var(--espresso);
-      background: linear-gradient(135deg, var(--gold-cream), #F3BE58);
-      color: var(--espresso-dark);
-      font-family: inherit;
-      font-size: 1.5rem;
-      font-weight: 900;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 5px 15px rgba(201, 122, 43, 0.3);
-      transition: transform 0.2s, background 0.2s;
-      flex-shrink: 0;
-    }
-
-    .info-exclaim-btn:hover {
-      transform: scale(1.1);
-      background: var(--espresso);
-      color: var(--gold-cream);
-    }
-
-    .info-exclaim-hint {
-      font-size: 0.88rem;
-      font-weight: 800;
-      color: var(--caramel);
-      cursor: pointer;
-    }
-
-    .loyalty-sub { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 14px; }
-
-    .terms-box {
-      display: none;
-      background: #FFFFFF;
-      border: 2px solid var(--caramel);
-      border-radius: 18px;
-      padding: 16px 20px;
-      margin-top: 12px;
-      box-shadow: var(--shadow-sm);
-      animation: fadeSlide 0.25s ease-out;
-    }
+    .terms-box { display: none; background: #FFF; border: 1.5px solid var(--caramel); border-radius: 20px; padding: 18px 22px; margin-top: 14px; box-shadow: var(--shadow-sm); animation: fadeSlide 0.28s var(--ease-out); }
     .terms-box.show { display: block; }
+    @keyframes fadeSlide { from{opacity:0;transform:translateY(-8px)} to{opacity:1;transform:translateY(0)} }
+    .terms-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px dashed rgba(94,35,17,0.16); }
+    .terms-header strong { color: var(--espresso); font-size: 1.02rem; font-weight: 800; }
+    .terms-close { background: var(--winter-frost); border: 1px solid rgba(23,46,63,0.14); color: var(--espresso); width: 30px; height: 30px; border-radius: 50%; font-weight: 700; cursor: pointer; }
+    .terms-list { list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 0.94rem; font-weight: 600; }
+    .terms-note { margin-top: 12px; padding: 10px 14px; background: #FFF8EC; border-right: 4px solid var(--caramel); border-radius: 10px; font-size: 0.88rem; font-weight: 700; color: var(--espresso); }
 
-    @keyframes fadeSlide {
-      from { opacity: 0; transform: translateY(-6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .terms-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 10px;
-      padding-bottom: 8px;
-      border-bottom: 1px dashed rgba(94, 35, 17, 0.16);
-    }
-    .terms-header strong { color: var(--espresso); font-size: 1.02rem; font-weight: 900; display: flex; align-items: center; gap: 6px; }
-    .terms-close { background: var(--winter-frost); border: 1px solid rgba(31, 58, 77, 0.15); color: var(--espresso); width: 28px; height: 28px; border-radius: 50%; font-weight: 800; cursor: pointer; }
-
-    .terms-list { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 0.95rem; font-weight: 700; color: var(--text-main); }
-    .terms-note { margin-top: 10px; padding: 8px 12px; background: #FFF8EC; border-right: 4px solid var(--caramel); border-radius: 8px; font-size: 0.88rem; font-weight: 700; color: var(--espresso); }
+    /* Photo Setup Banner */
+    .photo-setup-banner { display: none; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; background: linear-gradient(135deg, #FFF7E4, #EBF6FC); border: 2px dashed var(--caramel); border-radius: 22px; padding: 16px 22px; margin-bottom: 24px; box-shadow: var(--shadow-xs); }
+    .photo-setup-banner.visible { display: flex; }
+    .photo-setup-banner strong { color: var(--espresso); font-size: 0.98rem; display: block; }
+    .photo-setup-banner span { color: var(--text-muted); font-size: 0.84rem; }
+    .photo-setup-btn { background: linear-gradient(135deg, var(--caramel-bright), var(--espresso)); color: #FFF; border: none; padding: 10px 20px; border-radius: 50px; font-family: inherit; font-weight: 700; font-size: 0.88rem; cursor: pointer; box-shadow: 0 6px 16px rgba(94,35,17,0.2); }
 
     /* Menu Section */
-    .menu-section { max-width: 1240px; margin: 48px auto; padding: 0 5%; position: relative; z-index: 2; }
-    .section-header { text-align: center; margin-bottom: 32px; }
-    .section-tag { display: inline-block; background: var(--sky-light); color: #146B84; font-weight: 800; font-size: 0.82rem; padding: 4px 14px; border-radius: 50px; margin-bottom: 10px; border: 1px solid #B6E8F7; }
-    .section-header h2 { font-size: 2.1rem; font-weight: 900; color: var(--espresso); margin-bottom: 6px; }
+    .menu-section { max-width: 1260px; margin: 46px auto 54px; padding: 0 5%; position: relative; z-index: 2; }
+    .section-header { text-align: center; margin-bottom: 34px; }
+    .section-tag { display: inline-flex; align-items: center; gap: 6px; background: var(--sky-light); color: #105E75; font-weight: 700; font-size: 0.8rem; letter-spacing: 0.8px; padding: 5px 15px; border-radius: 50px; margin-bottom: 10px; border: 1px solid #B5E6F6; }
+    .section-header h2 { font-size: clamp(1.8rem, 3.2vw, 2.35rem); font-weight: 900; color: var(--espresso); margin-bottom: 6px; }
     .section-header p { color: var(--text-muted); font-size: 0.98rem; }
 
-    .menu-controls {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
-      margin-bottom: 32px; background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(8px);
-      padding: 14px 18px; border-radius: 22px; box-shadow: var(--shadow-sm); border: 1.5px solid rgba(125, 211, 236, 0.35);
-    }
-
+    .menu-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 36px; background: rgba(255,255,255,0.88); backdrop-filter: blur(14px); padding: 14px 18px; border-radius: 24px; box-shadow: var(--shadow-sm); border: 1.5px solid var(--border-ice); }
     .filter-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
-    .tab-btn {
-      background: var(--winter-frost); color: var(--winter-night); border: 1.5px solid rgba(31, 58, 77, 0.14);
-      padding: 9px 16px; border-radius: 50px; font-family: inherit; font-weight: 700; font-size: 0.9rem; cursor: pointer; transition: all 0.25s;
-    }
+    .tab-btn { background: var(--winter-frost); color: var(--winter-night); border: 1px solid rgba(23,46,63,0.12); padding: 9px 18px; border-radius: 50px; font-family: inherit; font-weight: 600; font-size: 0.9rem; cursor: pointer; transition: 0.25s; }
     .tab-btn:hover { border-color: var(--caramel); background: var(--gold-soft); color: var(--espresso); }
-    .tab-btn.active { background: var(--espresso); color: var(--gold-cream); border-color: var(--espresso); box-shadow: 0 4px 12px rgba(94, 35, 17, 0.25); }
+    .tab-btn.active { background: linear-gradient(135deg, var(--espresso), var(--espresso-deep)); color: var(--gold-cream); border-color: var(--espresso); box-shadow: 0 6px 16px rgba(94,35,17,0.25); }
 
-    .search-box { position: relative; flex: 1; min-width: 220px; max-width: 300px; }
-    .search-box input {
-      width: 100%; padding: 10px 38px 10px 14px; border-radius: 50px; border: 1.5px solid rgba(31, 58, 77, 0.18);
-      background: var(--winter-frost); font-family: inherit; font-size: 0.92rem; color: var(--text-main); outline: none;
-    }
+    .search-box { position: relative; flex: 1; min-width: 230px; max-width: 320px; }
+    .search-box input { width: 100%; padding: 11px 40px 11px 36px; border-radius: 50px; border: 1.5px solid rgba(23,46,63,0.14); background: var(--winter-frost); font-family: inherit; font-size: 0.9rem; color: var(--text-main); outline: none; transition: 0.25s; }
     .search-box input:focus { border-color: var(--caramel); background: #FFF; }
-    .search-box svg { position: absolute; right: 13px; top: 50%; transform: translateY(-50%); width: 18px; height: 18px; color: var(--text-muted); }
+    .search-box svg.search-icon { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); width: 17px; height: 17px; color: var(--text-muted); pointer-events: none; }
+    .clear-search { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); background: rgba(23,46,63,0.1); border: none; color: var(--text-main); width: 20px; height: 20px; border-radius: 50%; font-size: 0.8rem; cursor: pointer; display: none; align-items: center; justify-content: center; }
 
-    .category-group { margin-bottom: 46px; }
-    .category-banner {
-      display: flex; align-items: center; justify-content: space-between;
-      background: linear-gradient(90deg, var(--winter-night), var(--caramel)); color: #FFF;
-      padding: 14px 24px; border-radius: 18px; margin-bottom: 22px; box-shadow: 0 8px 20px rgba(31, 58, 77, 0.22);
-      border-bottom: 3px solid var(--winter-ice);
-    }
-    .category-banner h3 { font-size: 1.28rem; font-weight: 800; display: flex; align-items: center; gap: 10px; }
-    .category-banner span.en-label { font-size: 0.82rem; font-weight: 800; letter-spacing: 1.4px; background: rgba(255, 255, 255, 0.18); color: #FFF; padding: 4px 12px; border-radius: 50px; }
+    .category-group { margin-bottom: 52px; }
+    .category-banner { display: flex; align-items: center; justify-content: space-between; background: linear-gradient(95deg, var(--winter-night) 0%, #3F2117 55%, var(--caramel) 100%); color: #FFF; padding: 16px 26px; border-radius: 20px; margin-bottom: 24px; box-shadow: 0 12px 26px rgba(23,46,63,0.18); border-bottom: 3px solid var(--winter-ice); }
+    .category-banner h3 { font-size: 1.32rem; font-weight: 800; }
+    .category-banner span.en-label { font-size: 0.78rem; font-weight: 700; letter-spacing: 1.6px; background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.22); color: var(--gold-soft); padding: 5px 14px; border-radius: 50px; }
 
-    .menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 22px; }
-    .menu-card {
-      background: rgba(255, 255, 255, 0.96); border-radius: var(--radius-lg); padding: 18px;
-      box-shadow: var(--shadow-sm); border: 1.5px solid rgba(187, 228, 247, 0.7);
-      display: flex; flex-direction: column; justify-content: space-between; position: relative;
-      transition: transform 0.28s, box-shadow 0.28s, border-color 0.28s;
-    }
-    .menu-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); border-color: var(--caramel); }
+    .menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 24px; }
+    .menu-card { background: rgba(255,255,255,0.97); border-radius: 28px; padding: 18px; box-shadow: var(--shadow-sm); border: 1.5px solid rgba(188,228,247,0.75); display: flex; flex-direction: column; justify-content: space-between; position: relative; transition: transform 0.32s var(--ease-out), box-shadow 0.32s, border-color 0.32s; animation: cardFadeIn 0.4s var(--ease-out) both; }
+    .menu-card:hover { transform: translateY(-7px); box-shadow: 0 20px 40px rgba(23,46,63,0.14); border-color: var(--caramel); }
+    @keyframes cardFadeIn { from{opacity:0;transform:translateY(12px)} to{opacity:1;transform:translateY(0)} }
 
-    .best-badge {
-      position: absolute; top: 14px; left: 14px;
-      background: linear-gradient(135deg, var(--gold-cream), #F5BD4E);
-      color: var(--espresso-dark); font-weight: 900; font-size: 0.75rem;
-      padding: 5px 11px; border-radius: 50px; box-shadow: 0 4px 10px rgba(245, 189, 78, 0.4); z-index: 2;
-    }
-    .cal-badge {
-      position: absolute; top: 14px; right: 14px; background: rgba(255, 255, 255, 0.92);
-      color: var(--text-muted); font-weight: 700; font-size: 0.72rem; padding: 3px 9px;
-      border-radius: 50px; z-index: 2; border: 1px solid rgba(31, 58, 77, 0.1);
-    }
+    .best-badge { position: absolute; top: 14px; left: 14px; background: linear-gradient(135deg, #FCE7B2, #E9B048); color: var(--espresso-deep); font-weight: 700; font-size: 0.74rem; padding: 5px 12px; border-radius: 50px; box-shadow: 0 5px 14px rgba(233,176,72,0.42); z-index: 4; border: 1px solid rgba(255,255,255,0.7); }
+    .cal-badge { position: absolute; bottom: 10px; right: 12px; background: rgba(255,255,255,0.92); color: var(--text-muted); font-weight: 600; font-size: 0.71rem; padding: 3px 9px; border-radius: 50px; z-index: 4; border: 1px solid rgba(23,46,63,0.08); backdrop-filter: blur(4px); }
 
     .item-visual {
-      height: 140px; background: linear-gradient(180deg, #EBF6FC 0%, #FCEAD0 100%);
-      border-radius: 18px; display: flex; align-items: center; justify-content: center;
-      margin-bottom: 14px; position: relative; overflow: hidden;
+      height: 196px;
+      background: radial-gradient(ellipse at 50% 84%, rgba(94, 35, 17, 0.1) 0%, transparent 56%), radial-gradient(circle at 50% 42%, #FFFFFF 0%, #F7F5F0 60%, #E7F3F9 100%);
+      border-radius: 22px; display: flex; align-items: center; justify-content: center;
+      margin-bottom: 16px; position: relative; overflow: hidden; border: 1px solid rgba(188,228,247,0.65); cursor: pointer;
     }
-    .item-visual::after { content: "❄️"; position: absolute; bottom: 6px; right: 10px; font-size: 1.3rem; opacity: 0.35; pointer-events: none; }
+    .item-visual .zoom-hint { position: absolute; bottom: 10px; left: 12px; z-index: 4; background: rgba(23,46,63,0.08); color: var(--winter-night); font-size: 0.7rem; font-weight: 700; padding: 3px 9px; border-radius: 50px; opacity: 0; transition: 0.25s; }
+    .menu-card:hover .item-visual .zoom-hint { opacity: 1; }
 
-    .item-info h4 { font-size: 1.15rem; font-weight: 800; color: var(--espresso); margin-bottom: 4px; }
-    .item-info p { font-size: 0.84rem; color: var(--text-muted); margin-bottom: 12px; min-height: 38px; }
-
-    .temp-selector { display: flex; gap: 6px; margin-bottom: 12px; }
-    .temp-pill {
-      flex: 1; padding: 5px 8px; border-radius: 50px; border: 1.5px solid rgba(94, 35, 17, 0.16);
-      background: var(--winter-frost); font-family: inherit; font-size: 0.78rem; font-weight: 700;
-      color: var(--text-main); cursor: pointer; transition: all 0.2s;
+    .photo-stage { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; position: relative; z-index: 2; }
+    .product-real-img {
+      max-width: 96%; max-height: 96%; width: auto; height: auto; object-fit: contain; mix-blend-mode: multiply;
+      clip-path: inset(var(--cut-top, 0%) 0 var(--cut-bot, 0%) 0);
+      transform: translateY(var(--shift-y, 0%)) scale(var(--img-scale, 1));
+      transition: transform 0.38s var(--ease-out); filter: contrast(1.03) saturate(1.04);
     }
-    .temp-pill.active-hot { background: #FDE7D6; border-color: var(--caramel); color: var(--espresso-dark); }
-    .temp-pill.active-cold { background: var(--sky-light); border-color: #39A9CC; color: #0E566E; }
+    .menu-card:hover .product-real-img { transform: translateY(calc(var(--shift-y, 0%) - 2%)) scale(calc(var(--img-scale, 1) * 1.05)); }
 
-    .item-footer { display: flex; align-items: center; justify-content: space-between; padding-top: 12px; border-top: 1px dashed rgba(94, 35, 17, 0.12); }
-    .price-tag { display: flex; align-items: baseline; gap: 4px; }
-    .price-tag strong { font-size: 1.32rem; font-weight: 900; color: var(--caramel); }
+    .svg-fallback-wrap { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; }
+    .svg-fallback-wrap svg { transition: transform 0.35s var(--ease-out); filter: drop-shadow(0 8px 12px rgba(43,15,7,0.14)); }
+    .menu-card:hover .svg-fallback-wrap svg { transform: scale(1.06) translateY(-2px); }
+
+    .item-info h4 { font-size: 1.18rem; font-weight: 800; color: var(--espresso); margin-bottom: 5px; cursor: pointer; }
+    .item-info p { font-size: 0.84rem; color: var(--text-muted); margin-bottom: 14px; min-height: 40px; line-height: 1.55; }
+
+    .temp-selector { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 14px; background: var(--winter-frost); padding: 4px; border-radius: 50px; border: 1px solid rgba(23,46,63,0.08); }
+    .temp-pill { padding: 6px 8px; border-radius: 50px; border: none; background: transparent; font-family: inherit; font-size: 0.8rem; font-weight: 600; color: var(--text-muted); cursor: pointer; transition: 0.22s; }
+    .temp-pill.active-hot { background: #FFF; color: var(--espresso); font-weight: 700; box-shadow: 0 2px 8px rgba(201,122,43,0.22); }
+    .temp-pill.active-cold { background: #FFF; color: #0E5E78; font-weight: 700; box-shadow: 0 2px 8px rgba(125,211,236,0.35); }
+
+    .item-footer { display: flex; align-items: center; justify-content: space-between; padding-top: 14px; border-top: 1px dashed rgba(94,35,17,0.14); }
+    .price-tag { display: flex; align-items: baseline; gap: 4px; font-variant-numeric: tabular-nums; }
+    .price-tag strong { font-family: 'Cairo', sans-serif; font-size: 1.42rem; font-weight: 900; color: var(--caramel); line-height: 1; }
     .price-tag span { font-size: 0.78rem; font-weight: 700; color: var(--text-muted); }
 
-    .add-btn {
-      background: var(--espresso); color: var(--gold-cream); border: none; padding: 8px 16px;
-      border-radius: 50px; font-family: inherit; font-weight: 700; font-size: 0.85rem; cursor: pointer; transition: all 0.2s;
-    }
-    .add-btn:hover { background: var(--caramel); color: #FFF; transform: scale(1.04); }
+    .add-btn { background: linear-gradient(135deg, var(--espresso), var(--espresso-deep)); color: var(--gold-cream); border: none; padding: 9px 18px; border-radius: 50px; font-family: inherit; font-weight: 700; font-size: 0.85rem; cursor: pointer; transition: 0.25s; box-shadow: 0 4px 12px rgba(94,35,17,0.18); }
+    .add-btn:hover { background: linear-gradient(135deg, var(--caramel-bright), var(--caramel)); color: #FFF; transform: scale(1.04); }
+    .empty-menu-state { text-align: center; padding: 50px 20px; background: #FFF; border-radius: 24px; border: 1.5px dashed var(--border-ice); color: var(--text-muted); display: none; }
 
-    .features-strip {
-      background: linear-gradient(135deg, var(--winter-night), var(--espresso-dark));
-      color: #FFF9EE; padding: 52px 5%; margin-top: 40px; border-top: 3px solid var(--winter-ice);
+    /* Location Section */
+    .location-section { max-width: 1160px; margin: 10px auto 56px; padding: 0 5%; position: relative; z-index: 2; }
+    .location-card {
+      background: linear-gradient(135deg, #FFFFFF 0%, #EFF7FB 55%, #FFF6E8 100%);
+      border: 1.5px solid rgba(188, 228, 247, 0.9);
+      border-radius: 32px;
+      padding: 30px 34px;
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      align-items: center;
+      gap: 34px;
+      position: relative;
+      overflow: hidden;
     }
-    .features-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; }
-    .feature-box { background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(187, 228, 247, 0.28); border-radius: 20px; padding: 24px; text-align: center; backdrop-filter: blur(6px); }
-    .feature-icon { width: 54px; height: 54px; background: rgba(187, 228, 247, 0.18); color: var(--gold-cream); border-radius: 16px; display: inline-flex; align-items: center; justify-content: center; font-size: 1.6rem; margin-bottom: 12px; }
-    .feature-box h4 { color: var(--gold-cream); font-size: 1.08rem; margin-bottom: 6px; }
-    .feature-box p { font-size: 0.87rem; color: #E2EEF5; }
+    .location-map-visual {
+      height: 195px;
+      border-radius: 24px;
+      background:
+        radial-gradient(circle at 50% 45%, rgba(125, 211, 236, 0.35), transparent 65%),
+        linear-gradient(145deg, #1A3346, #3A1D12);
+      border: 2px solid rgba(250, 214, 137, 0.45);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+      text-decoration: none; color: var(--gold-cream);
+      box-shadow: 0 14px 30px rgba(23, 46, 63, 0.18);
+      position: relative; overflow: hidden; transition: transform 0.3s var(--ease-out);
+    }
+    .location-map-visual::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background-image: linear-gradient(rgba(188,228,247,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(188,228,247,0.1) 1px, transparent 1px);
+      background-size: 26px 26px;
+    }
+    .location-map-visual:hover { transform: translateY(-4px); }
+    .map-pin-badge {
+      width: 64px; height: 64px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold-cream), #EBB553);
+      color: var(--espresso-deep); display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 0 0 8px rgba(250, 214, 137, 0.2), 0 10px 20px rgba(0,0,0,0.3);
+      position: relative; z-index: 2;
+    }
+    .location-map-visual span { font-size: 0.84rem; font-weight: 700; position: relative; z-index: 2; color: #FFF; }
+    .location-content h3 { font-size: 1.75rem; font-weight: 900; color: var(--espresso); margin-bottom: 8px; }
+    .location-content p { color: var(--text-muted); font-size: 0.96rem; margin-bottom: 20px; max-width: 560px; }
+    .location-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .map-go-btn {
+      background: linear-gradient(135deg, var(--espresso), var(--espresso-deep));
+      color: var(--gold-cream); padding: 12px 24px; border-radius: 50px;
+      text-decoration: none; font-weight: 700; font-size: 0.92rem;
+      display: inline-flex; align-items: center; gap: 8px;
+      box-shadow: 0 8px 20px rgba(94, 35, 17, 0.2); transition: 0.25s;
+    }
+    .map-go-btn:hover { background: linear-gradient(135deg, var(--caramel-bright), var(--caramel)); color: #FFF; transform: translateY(-2px); }
+    .map-copy-btn {
+      background: var(--sky-light); color: var(--winter-night);
+      border: 1.5px solid #9BD9EE; padding: 12px 20px; border-radius: 50px;
+      font-family: inherit; font-weight: 700; font-size: 0.9rem; cursor: pointer; transition: 0.25s;
+    }
+    .map-copy-btn:hover { background: var(--winter-ice); }
 
-    footer { background: #162633; color: #CFE1EC; text-align: center; padding: 28px 5%; font-size: 0.88rem; border-top: 1px solid rgba(187, 228, 247, 0.18); }
+    /* Features Strip & Footer */
+    .features-strip { background: linear-gradient(135deg, var(--winter-night) 0%, #2C140B 100%); color: #FFF9EE; padding: 56px 5%; border-top: 3px solid var(--winter-ice); }
+    .features-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 24px; }
+    .feature-box { background: rgba(255,255,255,0.06); border: 1px solid rgba(188,228,247,0.24); border-radius: 24px; padding: 28px 24px; text-align: center; backdrop-filter: blur(8px); transition: 0.3s; }
+    .feature-box:hover { transform: translateY(-4px); border-color: var(--gold-cream); }
+    .feature-icon { width: 58px; height: 58px; background: rgba(250,214,137,0.14); color: var(--gold-cream); border-radius: 18px; display: inline-flex; align-items: center; justify-content: center; font-size: 1.65rem; margin-bottom: 14px; }
+    .feature-box h4 { color: var(--gold-cream); font-size: 1.12rem; margin-bottom: 8px; font-weight: 800; }
+    .feature-box p { font-size: 0.88rem; color: #DCEAF2; }
+
+    footer { background: #10202C; color: #C3D6E3; text-align: center; padding: 28px 5%; font-size: 0.88rem; border-top: 1px solid rgba(188,228,247,0.14); display: flex; flex-direction: column; align-items: center; gap: 10px; }
     footer strong { color: var(--gold-cream); }
+    .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+    .footer-map-link { background: rgba(125,211,236,0.14); border: 1px solid rgba(125,211,236,0.35); color: #E4F6FC; text-decoration: none; padding: 6px 14px; border-radius: 50px; font-size: 0.78rem; font-weight: 600; transition: 0.2s; }
+    .footer-map-link:hover { background: rgba(125,211,236,0.26); }
+    .photo-mgr-btn { background: rgba(255,255,255,0.08); border: 1px solid rgba(188,228,247,0.28); color: #BCE4F7; padding: 6px 14px; border-radius: 50px; font-family: inherit; font-size: 0.78rem; font-weight: 600; cursor: pointer; transition: 0.2s; }
+    .photo-mgr-btn:hover { background: rgba(250,214,137,0.18); color: var(--gold-cream); }
+
+    /* Modals */
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(16,30,42,0.72); backdrop-filter: blur(6px); z-index: 250; display: none; align-items: center; justify-content: center; padding: 20px; }
+    .modal-backdrop.open { display: flex; }
+    .modal-card { background: #FFF; border-radius: 30px; max-width: 540px; width: 100%; overflow: hidden; box-shadow: 0 30px 70px rgba(0,0,0,0.38); border: 1.5px solid var(--winter-ice); animation: fadeSlide 0.25s var(--ease-out); max-height: 90vh; display: flex; flex-direction: column; }
+    .modal-top { display: flex; align-items: center; justify-content: space-between; padding: 16px 22px; background: linear-gradient(95deg, var(--winter-night), var(--espresso)); color: var(--gold-cream); }
+    .modal-top h3 { font-size: 1.12rem; font-weight: 800; }
+    .modal-close { background: rgba(255,255,255,0.16); border: none; color: #FFF; width: 32px; height: 32px; border-radius: 50%; font-size: 1.15rem; cursor: pointer; }
+    .modal-content { padding: 22px; overflow-y: auto; }
+    .qv-visual { height: 245px; background: radial-gradient(circle at 50% 45%, #FFF 0%, #F5F2EC 65%, #E5F3FA 100%); border-radius: 22px; display: flex; align-items: center; justify-content: center; margin-bottom: 18px; overflow: hidden; border: 1px solid rgba(188,228,247,0.7); }
+    .qv-meta { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+    .qv-price { font-family: 'Cairo', sans-serif; font-size: 1.6rem; font-weight: 900; color: var(--caramel); }
+
+    .mgr-list { display: flex; flex-direction: column; gap: 9px; margin: 14px 0; }
+    .mgr-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--winter-frost); padding: 9px 14px; border-radius: 14px; border: 1px solid rgba(23,46,63,0.1); }
+    .mgr-row-info { display: flex; align-items: center; gap: 10px; }
+    .mgr-thumb { width: 38px; height: 38px; border-radius: 9px; object-fit: cover; background: #FFF; border: 1px solid rgba(23,46,63,0.12); display: none; }
+    .mgr-thumb.has-img { display: block; }
+    .mgr-row span { font-weight: 700; font-size: 0.88rem; color: var(--espresso); }
+    .mgr-upload-lbl { background: var(--espresso); color: var(--gold-cream); padding: 6px 13px; border-radius: 50px; font-size: 0.76rem; font-weight: 700; cursor: pointer; }
+    .mgr-upload-lbl.done { background: #1B7A43; color: #FFF; }
 
     /* Cart Drawer */
-    .drawer-overlay { position: fixed; inset: 0; background: rgba(20, 32, 44, 0.62); backdrop-filter: blur(4px); z-index: 200; opacity: 0; pointer-events: none; transition: opacity 0.3s; }
+    .drawer-overlay { position: fixed; inset: 0; background: rgba(16,30,42,0.65); backdrop-filter: blur(5px); z-index: 200; opacity: 0; pointer-events: none; transition: opacity 0.3s; }
     .drawer-overlay.open { opacity: 1; pointer-events: all; }
-
-    .cart-drawer {
-      position: fixed; top: 0; left: 0; width: 100%; max-width: 410px; height: 100vh;
-      background: var(--winter-frost); z-index: 210; transform: translateX(-100%);
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-      display: flex; flex-direction: column; box-shadow: 12px 0 40px rgba(0,0,0,0.3);
-    }
+    .cart-drawer { position: fixed; top: 0; left: 0; width: 100%; max-width: 420px; height: 100vh; background: var(--winter-frost); z-index: 210; transform: translateX(-100%); transition: transform 0.38s var(--ease-out); display: flex; flex-direction: column; box-shadow: 16px 0 50px rgba(0,0,0,0.35); }
     .cart-drawer.open { transform: translateX(0); }
-    .drawer-header { background: linear-gradient(90deg, var(--winter-night), var(--espresso)); color: var(--gold-cream); padding: 20px 22px; display: flex; align-items: center; justify-content: space-between; }
+    .drawer-header { background: linear-gradient(95deg, var(--winter-night), var(--espresso)); color: var(--gold-cream); padding: 20px 22px; display: flex; align-items: center; justify-content: space-between; }
     .drawer-header h3 { font-size: 1.2rem; font-weight: 800; }
-    .close-drawer { background: rgba(255,255,255,0.14); border: none; color: #FFF; width: 34px; height: 34px; border-radius: 50%; font-size: 1.2rem; cursor: pointer; }
+    .drawer-header-actions { display: flex; align-items: center; gap: 8px; }
+    .clear-cart-btn { background: rgba(255,255,255,0.12); border: none; color: #FFE3E3; padding: 5px 11px; border-radius: 50px; font-family: inherit; font-size: 0.76rem; font-weight: 600; cursor: pointer; }
+    .close-drawer { background: rgba(255,255,255,0.16); border: none; color: #FFF; width: 34px; height: 34px; border-radius: 50%; font-size: 1.2rem; cursor: pointer; }
     .drawer-body { flex: 1; overflow-y: auto; padding: 20px; }
-    .empty-cart { text-align: center; padding: 60px 20px; color: var(--text-muted); }
-    .empty-cart span { font-size: 3rem; display: block; margin-bottom: 10px; }
-
-    .cart-item {
-      background: #FFF; border-radius: 16px; padding: 14px; margin-bottom: 12px;
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      box-shadow: 0 3px 10px rgba(31, 58, 77, 0.08); border: 1px solid rgba(187, 228, 247, 0.8);
-    }
-    .cart-item-info h5 { font-size: 0.96rem; color: var(--espresso); font-weight: 800; }
+    .empty-cart { text-align: center; padding: 70px 20px; color: var(--text-muted); }
+    .empty-cart span { font-size: 3.2rem; display: block; margin-bottom: 12px; }
+    .cart-item { background: #FFF; border-radius: 18px; padding: 14px 16px; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; gap: 12px; box-shadow: var(--shadow-xs); border: 1px solid rgba(188,228,247,0.85); }
+    .cart-item-info h5 { font-size: 0.95rem; color: var(--espresso); font-weight: 700; }
     .cart-item-info span { font-size: 0.84rem; color: var(--caramel); font-weight: 700; }
     .qty-controls { display: flex; align-items: center; gap: 8px; }
-    .qty-btn {
-      width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid var(--espresso);
-      background: transparent; color: var(--espresso); font-weight: 800; cursor: pointer;
-      display: flex; align-items: center; justify-content: center;
-    }
+    .qty-btn { width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid var(--espresso); background: transparent; color: var(--espresso); font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: 0.2s; }
     .qty-btn:hover { background: var(--espresso); color: var(--gold-cream); }
-
-    .drawer-footer { background: #FFF; padding: 18px 22px; border-top: 1px solid rgba(31, 58, 77, 0.12); }
+    .order-notes-box { margin-top: 16px; background: #FFF; padding: 12px 14px; border-radius: 16px; border: 1px solid rgba(188,228,247,0.85); }
+    .order-notes-box label { display: block; font-size: 0.82rem; font-weight: 700; color: var(--espresso); margin-bottom: 6px; }
+    .order-notes-box textarea { width: 100%; border: 1px solid rgba(23,46,63,0.14); border-radius: 12px; padding: 8px 10px; font-family: inherit; font-size: 0.85rem; resize: none; background: var(--winter-frost); outline: none; }
+    .drawer-footer { background: #FFF; padding: 18px 22px; border-top: 1px solid rgba(23,46,63,0.1); }
     .total-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; font-size: 1.1rem; font-weight: 800; color: var(--espresso); }
-    .total-row strong { color: var(--caramel); font-size: 1.35rem; }
-    .checkout-btn {
-      width: 100%; background: linear-gradient(135deg, var(--caramel), var(--espresso));
-      color: #FFF; border: none; padding: 13px; border-radius: 50px; font-family: inherit; font-weight: 800; font-size: 1rem; cursor: pointer;
-    }
+    .total-row strong { color: var(--caramel); font-size: 1.4rem; font-family: 'Cairo', sans-serif; }
+    .checkout-btn { width: 100%; background: linear-gradient(135deg, var(--caramel-bright), var(--espresso)); color: #FFF; border: none; padding: 13px; border-radius: 50px; font-family: inherit; font-weight: 700; font-size: 0.98rem; cursor: pointer; box-shadow: 0 8px 20px rgba(94,35,17,0.22); transition: 0.2s; }
 
-    .toast {
-      position: fixed; bottom: 24px; right: 24px; background: var(--winter-night); color: var(--gold-cream);
-      padding: 12px 22px; border-radius: 50px; font-weight: 700; font-size: 0.9rem; box-shadow: 0 10px 25px rgba(0,0,0,0.25);
-      border: 1px solid rgba(187, 228, 247, 0.5); transform: translateY(80px); opacity: 0; transition: all 0.3s; z-index: 300;
-    }
+    .toast { position: fixed; bottom: 26px; right: 26px; background: var(--winter-night); color: var(--gold-cream); padding: 12px 22px; border-radius: 50px; font-weight: 600; font-size: 0.88rem; box-shadow: 0 12px 30px rgba(0,0,0,0.28); border: 1px solid rgba(188,228,247,0.45); transform: translateY(80px); opacity: 0; transition: 0.3s; z-index: 350; }
     .toast.show { transform: translateY(0); opacity: 1; }
 
-    @media (max-width: 860px) {
-      .hero-container { grid-template-columns: 1fr; text-align: center; }
+    @media (max-width: 880px) {
+      .hero { padding: 48px 5% 82px; }
+      .hero-container { grid-template-columns: 1fr; text-align: center; gap: 32px; }
       .hero p { margin-left: auto; margin-right: auto; }
       .hero-actions { justify-content: center; }
       nav { display: none; }
-      .loyalty-card { justify-content: center; text-align: center; padding: 24px 20px; }
+      .loyalty-card { justify-content: center; text-align: center; padding: 26px 20px; }
       .loyalty-headline-row { justify-content: center; }
+      .loyalty-sub { margin-left: auto; margin-right: auto; }
+      .location-card { grid-template-columns: 1fr; text-align: center; padding: 24px 20px; }
+      .location-actions { justify-content: center; }
+      .location-content p { margin-left: auto; margin-right: auto; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Winter Falling Snow -->
+  <!-- Authentic Original RAA Logo SVG Definitions -->
+  <svg width="0" height="0" style="position:absolute; visibility:hidden;" aria-hidden="true">
+    <defs>
+      <filter id="raaBacklitGlow" x="-35%" y="-35%" width="170%" height="170%">
+        <feGaussianBlur in="SourceAlpha" stdDeviation="8" result="blurWide"/>
+        <feFlood flood-color="#FFD97D" flood-opacity="0.92" result="goldWide"/>
+        <feComposite in="goldWide" in2="blurWide" operator="in" result="glowWide"/>
+        <feGaussianBlur in="SourceAlpha" stdDeviation="3" result="blurTight"/>
+        <feFlood flood-color="#FFF0B8" flood-opacity="0.98" result="goldTight"/>
+        <feComposite in="goldTight" in2="blurTight" operator="in" result="glowTight"/>
+        <feMerge><feMergeNode in="glowWide"/><feMergeNode in="glowTight"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+      <linearGradient id="raaSignBrown" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#843014"/><stop offset="55%" stop-color="#6B240E"/><stop offset="100%" stop-color="#4A1708"/>
+      </linearGradient>
+      <g id="raa-original-mark">
+        <path d="M 145 68 L 138 112 C 118 115 98 119 85 125 C 83 127 84 131 87 131 C 103 130 128 126 150 123 L 146 176 L 68 193 C 68 152 70 116 80 94 C 92 70 116 67 145 68 Z"/>
+        <path d="M 207 18 C 202 52 197 108 186 172 C 179 124 176 76 177 44 C 178 26 190 18 207 18 Z"/>
+        <path d="M 183 182 C 232 178 256 156 261 112 C 272 152 266 206 232 224 C 206 238 180 242 164 242 C 168 214 174 192 183 182 Z"/>
+      </g>
+    </defs>
+  </svg>
+
   <canvas id="snowCanvas"></canvas>
 
-  <!-- Header -->
   <header>
-    <a href="#" class="brand-mini">
-      <div class="brand-badge">راء</div>
-      <div class="brand-title">
-        <strong>راء قهوة مختصة ❄️</strong>
-        <span>RAA WEB • WINTER</span>
+    <div class="header-inner">
+      <a href="#" class="brand-mini">
+        <div class="brand-emblem">
+          <svg viewBox="52 8 232 248" width="100%" height="100%" aria-label="شعار راء">
+            <use href="#raa-original-mark" fill="url(#raaSignBrown)" stroke="#FAD689" stroke-width="5" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="brand-title">
+          <strong>راء قهوة مختصة</strong>
+          <span>RAA WEB • WINTER EDITION</span>
+        </div>
+      </a>
+
+      <nav>
+        <a href="#gift-qr">كود الهدية</a>
+        <a href="#drinks-section">المشروبات</a>
+        <a href="#sweets-section">الحلويات</a>
+        <a href="#boxes-section">البوكسات</a>
+        <a href="#location">موقعنا 📍</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="snow-toggle-btn" id="snowToggleBtn" onclick="toggleSnow()" title="تشغيل/إيقاف الثلوج">❄️</button>
+        <button type="button" class="cart-btn" id="cartBtn" onclick="toggleCart()">
+          <span>سلة الطلبات</span>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
       </div>
-    </a>
-
-    <nav>
-      <a href="#gift-qr">كود الهدية 🎁</a>
-      <a href="#drinks-section">المشروبات</a>
-      <a href="#sweets-section">الحلويات</a>
-      <a href="#boxes-section">البوكسات</a>
-    </nav>
-
-    <button class="cart-btn" onclick="toggleCart()">
-      <span>سلة الطلبات</span>
-      <span class="cart-count" id="cartCount">0</span>
-    </button>
+    </div>
   </header>
 
-  <!-- Hero Section -->
   <section class="hero">
     <div class="hero-container">
       <div class="hero-text">
         <div class="hero-pill">
-          <span>❄️ شتاء راء الدافئ — قهوة مختصة وحلويات بلجيكية</span>
+          <span class="pulse-dot"></span>
+          <span>نسخة الشتاء • قهوة مختصة وحلويات بلجيكية</span>
         </div>
         <h1>دفّئ شتاءك بمذاق القهوة المختصة في <span>راء كافيه</span></h1>
-        <p>
-          استمتع بأجواء الشتاء مع مشروبات القهوة المختصة الساخنة والباردة، الماتشا، بودنق الكوكيز، وبوكسات الجمعات.
-        </p>
+        <p>تجربة قهوة متوازنة من أجود المحاصيل المختصة، مع تشكيلة حلويات بلجيكية دافئة وبوكسات مثالية لجمعات الشتاء.</p>
         <div class="hero-actions">
-          <a href="#menu" class="btn-primary">تصفح المنيو الشتوي (21 صنف)</a>
+          <a href="#menu" class="btn-primary">تصفح المنيو الكامل (21 صنف)</a>
           <a href="#gift-qr" class="btn-secondary">🎁 هدية كل 6 طلبات</a>
+          <a href="#location" class="btn-secondary">📍 موقعنا</a>
         </div>
       </div>
 
-      <div class="hero-logo-card">
-        <span class="winter-flake-corner">❄️</span>
-        <div class="raa-sticker">
-          <span class="raa-sticker-text">راء</span>
+      <div class="hero-showcase">
+        <div class="original-sign-box">
+          <svg class="original-logo-svg" viewBox="35 0 265 265" aria-label="شعار راء الأصلي">
+            <g filter="url(#raaBacklitGlow)">
+              <use href="#raa-original-mark" fill="url(#raaSignBrown)" stroke="#FCE2A6" stroke-width="1.6"/>
+            </g>
+          </svg>
+          <div class="sign-subtitle-row">
+            <div class="sign-subtitle-glow">قهوة مختصة</div>
+          </div>
         </div>
-        <br />
-        <div class="raa-sub-sticker">قهوة مختصة ❄️</div>
-
         <div class="hero-stats">
-          <div><strong>14</strong><span>مشروبات</span></div>
-          <div><strong>5</strong><span>حلويات</span></div>
-          <div><strong>2</strong><span>بوكسات</span></div>
+          <div class="hero-stat-item"><strong>14</strong><span>مشروبات</span></div>
+          <div class="hero-stat-item"><strong>5</strong><span>حلويات</span></div>
+          <div class="hero-stat-item"><strong>2</strong><span>بوكسات</span></div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Loyalty QR Code Gift Section -->
+  <!-- Loyalty VIP Card -->
   <section class="loyalty-section" id="gift-qr">
     <div class="loyalty-card">
       <div class="qr-wrapper">
         <div class="qr-frame">
+          <span class="qr-corner tl"></span><span class="qr-corner tr"></span>
+          <span class="qr-corner bl"></span><span class="qr-corner br"></span>
           <div id="qrcodeBox"></div>
         </div>
         <a class="qr-direct-link" href="https://loyapro.com/c/NTgzOA==?referredby=XS7lXgDomE2wV" target="_blank" rel="noopener noreferrer">
@@ -672,19 +466,16 @@
       </div>
 
       <div class="loyalty-content">
-        <div class="loyalty-badge">🎁 برنامج الولاء من راء</div>
-
+        <div class="loyalty-badge">🎁 برنامج الولاء والمكافآت من راء</div>
         <div class="loyalty-headline-row">
           <h2>امسح الكود لتتلقى هدية كل 6 طلبات</h2>
-          <button type="button" class="info-exclaim-btn" onclick="toggleTerms()" aria-label="شروط الاستخدام" title="شروط الاستخدام">!</button>
-          <span class="info-exclaim-hint" onclick="toggleTerms()">شروط الاستخدام</span>
+          <div class="exclaim-trigger-group" onclick="toggleTerms()" role="button" tabindex="0">
+            <button type="button" class="info-exclaim-btn" aria-label="شروط الاستخدام" title="شروط الاستخدام">!</button>
+            <span class="info-exclaim-hint">شروط الاستخدام</span>
+          </div>
         </div>
+        <p class="loyalty-sub">وجّه كاميرا جوالك نحو الباركود عند كل زيارة لجمع نقاطك، وعند إتمام 6 طلبات تحصل على هديتك مباشرة.</p>
 
-        <p class="loyalty-sub">
-          وجّه كاميرا جوالك نحو الباركود عند كل زيارة لتحصيل نقاطك والحصول على هديتك بعد 6 طلبات.
-        </p>
-
-        <!-- Terms & Conditions Box -->
         <div class="terms-box" id="termsBox">
           <div class="terms-header">
             <strong>⚠️ شروط الاستخدام</strong>
@@ -694,9 +485,7 @@
             <li>1- يمكنك استعمال رقم هاتفك مرة كل ساعتين</li>
             <li>2- يمنع اصدار فاتورتين بأستعمال رقمين مختلفين</li>
           </ul>
-          <div class="terms-note">
-            وما تبقى من شروط استفسر الموظفين في الفرع
-          </div>
+          <div class="terms-note">وما تبقى من شروط استفسر الموظفين في الفرع</div>
         </div>
       </div>
     </div>
@@ -705,65 +494,95 @@
   <!-- Menu Section -->
   <main class="menu-section" id="menu">
     <div class="section-header">
-      <span class="section-tag">❄️ WINTER MENU</span>
-      <h2>منيو راء كافيه الكامل</h2>
-      <p>مشروبات تدفئ شتاءك، حلويات غنية بالشوكولاتة، وبوكسات للمشاركة</p>
+      <span class="section-tag">❄️ RAA WINTER MENU</span>
+      <h2>قائمة راء كافيه الكاملة</h2>
+      <p>اضغط على أي منتج لمعاينته بالحجم الكامل أو أضفه مباشرة إلى طلبك</p>
+    </div>
+
+    <div class="photo-setup-banner" id="photoSetupBanner">
+      <div>
+        <strong>📸 صور المنتجات الحقيقية غير مربوطة بهذه الصفحة بعد</strong>
+        <span>اضغط على الزر واختر صور منتجاتك من جهازك (بما فيها تشيز بيكان وبراونيز) لتظهر فوراً مكان الرسومات.</span>
+      </div>
+      <button type="button" class="photo-setup-btn" onclick="openPhotoMgr()">تركيب صور المنتجات الآن</button>
     </div>
 
     <div class="menu-controls">
       <div class="filter-tabs">
-        <button class="tab-btn active" data-filter="all" onclick="filterMenu('all')">الكل (21)</button>
-        <button class="tab-btn" data-filter="drinks" onclick="filterMenu('drinks')">المشروبات ☕ (14)</button>
-        <button class="tab-btn" data-filter="sweets" onclick="filterMenu('sweets')">الحلويات 🍪 (5)</button>
-        <button class="tab-btn" data-filter="boxes" onclick="filterMenu('boxes')">البوكسات 📦 (2)</button>
-        <button class="tab-btn" data-filter="best" onclick="filterMenu('best')">الأكثر مبيعاً ⭐</button>
+        <button type="button" class="tab-btn active" data-filter="all" onclick="filterMenu('all')">الكل (21)</button>
+        <button type="button" class="tab-btn" data-filter="drinks" onclick="filterMenu('drinks')">المشروبات (14)</button>
+        <button type="button" class="tab-btn" data-filter="sweets" onclick="filterMenu('sweets')">الحلويات (5)</button>
+        <button type="button" class="tab-btn" data-filter="boxes" onclick="filterMenu('boxes')">البوكسات (2)</button>
+        <button type="button" class="tab-btn" data-filter="best" onclick="filterMenu('best')">الأكثر مبيعاً ⭐ (3)</button>
       </div>
 
       <div class="search-box">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-          <circle cx="11" cy="11" r="8"></circle>
-          <path d="m21 21-4.3-4.3"></path>
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path>
         </svg>
-        <input type="text" id="searchInput" placeholder="ابحث عن مشروب، حلى، أو بوكس..." oninput="renderMenu()" />
+        <input type="text" id="searchInput" placeholder="ابحث عن مشروب، حلى، أو بوكس..." oninput="handleSearch()" />
+        <button type="button" class="clear-search" id="clearSearchBtn" onclick="clearSearch()">&times;</button>
       </div>
     </div>
 
+    <div class="empty-menu-state" id="emptyMenuState">
+      <p>لم يتم العثور على أصناف مطابقة لبحثك — جرّب كلمة أخرى.</p>
+    </div>
+
     <div class="category-group" id="drinks-section">
-      <div class="category-banner">
-        <h3>☕ قائمة المشروبات والقهوة المختصة</h3>
-        <span class="en-label">RAA DRINK MENU</span>
-      </div>
+      <div class="category-banner"><h3>☕ قائمة المشروبات والقهوة المختصة</h3><span class="en-label">RAA DRINK MENU</span></div>
       <div class="menu-grid" id="drinksGrid"></div>
     </div>
 
     <div class="category-group" id="sweets-section">
-      <div class="category-banner">
-        <h3>🍰 قائمة الحلويات</h3>
-        <span class="en-label">RAA SWEET MENU</span>
-      </div>
+      <div class="category-banner"><h3>🍰 قائمة الحلويات</h3><span class="en-label">RAA SWEET MENU</span></div>
       <div class="menu-grid" id="sweetsGrid"></div>
     </div>
 
     <div class="category-group" id="boxes-section">
-      <div class="category-banner">
-        <h3>📦 بوكسات الجمعات</h3>
-        <span class="en-label">RAA GATHERING BOXES</span>
-      </div>
+      <div class="category-banner"><h3>📦 بوكسات الجمعات</h3><span class="en-label">RAA GATHERING BOXES</span></div>
       <div class="menu-grid" id="boxesGrid"></div>
     </div>
   </main>
+
+  <!-- Cafe Location Section -->
+  <section class="location-section" id="location">
+    <div class="location-card">
+      <a class="location-map-visual" href="https://maps.app.goo.gl/siTrtiYWLw2os8j77" target="_blank" rel="noopener noreferrer" aria-label="افتح موقع الكافيه على خرائط جوجل">
+        <div class="map-pin-badge">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+            <circle cx="12" cy="10" r="3"/>
+          </svg>
+        </div>
+        <span>اضغط لفتح الخريطة ↗</span>
+      </a>
+
+      <div class="location-content">
+        <div class="loyalty-badge">📍 موقع الكافيه • RAA CAFE</div>
+        <h3>تفضلوا بزيارتنا في راء كافيه</h3>
+        <p>يسعدنا استقبالكم للاستمتاع بأجود أنواع القهوة المختصة والحلويات البلجيكية الطازجة في أجواء شتوية دافئة. يمكنكم الوصول إلينا مباشرة عبر خرائط جوجل.</p>
+        <div class="location-actions">
+          <a class="map-go-btn" href="https://maps.app.goo.gl/siTrtiYWLw2os8j77" target="_blank" rel="noopener noreferrer">
+            <span>🗺️ الاتجاه إلى الكافيه (Google Maps)</span>
+          </a>
+          <button type="button" class="map-copy-btn" onclick="copyLocationLink()">📋 نسخ رابط الموقع</button>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <section class="features-strip" id="about">
     <div class="features-grid">
       <div class="feature-box">
         <div class="feature-icon">☕</div>
-        <h4>قهوة شتوية دافئة</h4>
-        <p>قهوة اليوم، إسبرسو، فلات وايت، كورتادو، وقهوة مقطرة V60 لتحلو أمسيات الشتاء.</p>
+        <h4>قهوة شتوية مختصة</h4>
+        <p>قهوة اليوم، إسبرسو، فلات وايت، كورتادو، وقهوة مقطرة V60 محضرة بأعلى معايير الجودة.</p>
       </div>
       <div class="feature-box">
-        <div class="feature-icon">🍪</div>
-        <h4>بودنق كوكيز وحلويات بلجيكية</h4>
-        <p>الأكثر مبيعاً بودنق كوكيز وتشيز بيكان، مع براونيز وكوكيز بلجيكي دافئ.</p>
+        <div class="feature-icon">⭐</div>
+        <h4>الأكثر مبيعاً لدينا</h4>
+        <p>بودنق كوكيز، ماتشا فانيلا، والقهوة المقطرة V60 — اختيارات عملائنا المفضلة كل يوم.</p>
       </div>
       <div class="feature-box">
         <div class="feature-icon">❄️</div>
@@ -775,93 +594,121 @@
 
   <footer>
     <p>جميع الحقوق محفوظة &copy; 2026 <strong>raa web | راء قهوة مختصة ❄️</strong></p>
+    <div class="footer-links">
+      <a class="footer-map-link" href="https://maps.app.goo.gl/siTrtiYWLw2os8j77" target="_blank" rel="noopener noreferrer">📍 موقع الكافيه على خرائط جوجل</a>
+      <button type="button" class="photo-mgr-btn" id="openPhotoMgrBtn" onclick="openPhotoMgr()">📸 إدارة وتغيير صور جميع المنتجات</button>
+    </div>
   </footer>
 
+  <!-- Product Quick-View Modal -->
+  <div class="modal-backdrop" id="qvModal" onclick="if(event.target===this) closeQuickView()">
+    <div class="modal-card">
+      <div class="modal-top">
+        <h3 id="qvTitle">تفاصيل المنتج</h3>
+        <button type="button" class="modal-close" onclick="closeQuickView()">&times;</button>
+      </div>
+      <div class="modal-content" id="qvBody"></div>
+    </div>
+  </div>
+
+  <!-- Owner Photo Studio Manager Modal -->
+  <div class="modal-backdrop" id="mgrModal" onclick="if(event.target===this) closePhotoMgr()">
+    <div class="modal-card">
+      <div class="modal-top">
+        <h3>📸 تركيب وتغيير صور جميع المنتجات</h3>
+        <button type="button" class="modal-close" onclick="closePhotoMgr()">&times;</button>
+      </div>
+      <div class="modal-content">
+        <p style="font-size:0.86rem; color:var(--text-muted); margin-bottom:10px;">
+          اختر أو غيّر صورة أي منتج (بما فيها تشيز بيكان وبراونيز بلجيكي)، ثم اضغط <b>«حفظ الموقع مع الصور»</b> لتحميل ملف <code>index.html</code> جاهز.
+        </p>
+        <div class="mgr-list" id="mgrList"></div>
+        <button type="button" class="checkout-btn" onclick="exportSiteWithImages()">💾 حفظ وتحميل index.html مع الصور</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cart Drawer -->
   <div class="drawer-overlay" id="drawerOverlay" onclick="toggleCart()"></div>
   <aside class="cart-drawer" id="cartDrawer">
     <div class="drawer-header">
       <h3>🛒 سلة طلباتك</h3>
-      <button class="close-drawer" onclick="toggleCart()">&times;</button>
+      <div class="drawer-header-actions">
+        <button type="button" class="clear-cart-btn" id="clearCartBtn" onclick="clearCart()" style="display:none;">تفريغ</button>
+        <button type="button" class="close-drawer" onclick="toggleCart()">&times;</button>
+      </div>
     </div>
     <div class="drawer-body" id="cartBody"></div>
     <div class="drawer-footer">
-      <div class="total-row">
-        <span>الإجمالي:</span>
-        <strong id="cartTotal">0.00 ر.س</strong>
-      </div>
-      <button class="checkout-btn" onclick="submitOrder()">تأكيد ونسخ ملخص الطلب</button>
+      <div class="total-row"><span>الإجمالي:</span><strong id="cartTotal">0.00 ر.س</strong></div>
+      <button type="button" class="checkout-btn" onclick="submitOrder()">تأكيد ونسخ ملخص الطلب</button>
     </div>
   </aside>
 
   <div class="toast" id="toast">تمت الإضافة إلى السلة ✓</div>
 
   <script>
-    // --- Winter Snowfall Animation ---
+    const EMBEDDED_PHOTOS = "__EMBEDDED_PHOTOS_JSON__";
+    let customPhotos = {};
+    if (typeof EMBEDDED_PHOTOS === "object" && EMBEDDED_PHOTOS !== null) {
+      customPhotos = EMBEDDED_PHOTOS;
+    }
+
+    const CAFE_MAPS_URL = "https://maps.app.goo.gl/siTrtiYWLw2os8j77";
+    function copyLocationLink() {
+      if (navigator.clipboard) navigator.clipboard.writeText(CAFE_MAPS_URL);
+      showToast("تم نسخ رابط موقع الكافيه! 📍✓");
+    }
+
+    let snowEnabled = true;
     (function initSnow() {
       const canvas = document.getElementById("snowCanvas");
       const ctx = canvas.getContext("2d");
       let width = (canvas.width = window.innerWidth);
       let height = (canvas.height = window.innerHeight);
-
-      window.addEventListener("resize", () => {
-        width = canvas.width = window.innerWidth;
-        height = canvas.height = window.innerHeight;
+      window.addEventListener("resize", () => { width = canvas.width = window.innerWidth; height = canvas.height = window.innerHeight; });
+      const flakeCount = Math.min(85, Math.max(40, Math.floor(width / 16)));
+      const flakes = Array.from({ length: flakeCount }, () => {
+        const layer = Math.random();
+        return {
+          x: Math.random() * width, y: Math.random() * height,
+          r: layer < 0.6 ? (Math.random() * 1.8 + 1.2) : (Math.random() * 2.5 + 2.5),
+          speedY: layer < 0.6 ? (Math.random() * 0.6 + 0.35) : (Math.random() * 1.1 + 0.7),
+          speedX: Math.random() * 0.45 - 0.22, swayAngle: Math.random() * Math.PI * 2,
+          opacity: layer < 0.6 ? (Math.random() * 0.35 + 0.35) : (Math.random() * 0.35 + 0.6)
+        };
       });
-
-      const flakeCount = Math.min(85, Math.max(45, Math.floor(width / 16)));
-      const flakes = Array.from({ length: flakeCount }, () => ({
-        x: Math.random() * width,
-        y: Math.random() * height,
-        r: Math.random() * 3.2 + 1.8,
-        speedY: Math.random() * 1.1 + 0.55,
-        speedX: Math.random() * 0.6 - 0.3,
-        swayAngle: Math.random() * Math.PI * 2,
-        opacity: Math.random() * 0.45 + 0.5
-      }));
-
       function drawSnow() {
         ctx.clearRect(0, 0, width, height);
-        for (const f of flakes) {
-          f.swayAngle += 0.015;
-          f.y += f.speedY;
-          f.x += f.speedX + Math.sin(f.swayAngle) * 0.35;
-
-          if (f.y > height + 10) {
-            f.y = -10;
-            f.x = Math.random() * width;
+        if (snowEnabled) {
+          for (const f of flakes) {
+            f.swayAngle += 0.012; f.y += f.speedY; f.x += f.speedX + Math.sin(f.swayAngle) * 0.32;
+            if (f.y > height + 10) { f.y = -10; f.x = Math.random() * width; }
+            if (f.x > width + 10) f.x = -10;
+            if (f.x < -10) f.x = width + 10;
+            ctx.save(); ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+            ctx.shadowColor = "rgba(65, 145, 195, 0.65)"; ctx.shadowBlur = 4;
+            ctx.fillStyle = `rgba(255, 255, 255, ${f.opacity})`; ctx.fill(); ctx.restore();
           }
-          if (f.x > width + 10) f.x = -10;
-          if (f.x < -10) f.x = width + 10;
-
-          ctx.save();
-          ctx.beginPath();
-          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-          ctx.shadowColor = "rgba(70, 150, 200, 0.7)";
-          ctx.shadowBlur = 4;
-          ctx.fillStyle = `rgba(255, 255, 255, ${f.opacity})`;
-          ctx.fill();
-          ctx.restore();
         }
         requestAnimationFrame(drawSnow);
       }
       drawSnow();
     })();
 
-    // --- QR Code Generation ---
-    const LOYALTY_URL = "https://loyapro.com/c/NTgzOA==?referredby=XS7lXgDomE2wV";
+    function toggleSnow() {
+      snowEnabled = !snowEnabled;
+      document.getElementById("snowToggleBtn").classList.toggle("off", !snowEnabled);
+      document.getElementById("snowCanvas").style.opacity = snowEnabled ? "1" : "0";
+      showToast(snowEnabled ? "تم تشغيل تساقط الثلوج ❄️" : "تم إيقاف الثلوج مؤقتاً");
+    }
 
+    const LOYALTY_URL = "https://loyapro.com/c/NTgzOA==?referredby=XS7lXgDomE2wV";
     function renderQrCode() {
       const box = document.getElementById("qrcodeBox");
       box.innerHTML = "";
       if (typeof QRCode !== "undefined") {
-        new QRCode(box, {
-          text: LOYALTY_URL,
-          width: 172,
-          height: 172,
-          colorDark: "#000000",
-          colorLight: "#ffffff",
-          correctLevel: QRCode.CorrectLevel.M
-        });
+        new QRCode(box, { text: LOYALTY_URL, width: 170, height: 170, colorDark: "#172E3F", colorLight: "#ffffff", correctLevel: QRCode.CorrectLevel.M });
       } else {
         const img = document.createElement("img");
         img.src = "https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=" + encodeURIComponent(LOYALTY_URL);
@@ -869,71 +716,123 @@
         box.appendChild(img);
       }
     }
+    function toggleTerms() { document.getElementById("termsBox").classList.toggle("show"); }
 
-    function toggleTerms() {
-      document.getElementById("termsBox").classList.toggle("show");
-    }
+    const photoConfigs = {
+      coffeetoday:     { label: "قهوة اليوم (والاكسترا)",   top: "13%", bot: "21%",   shift: "4%", scale: 1.36 },
+      americano:       { label: "أمريكانو",                 top: "0%",  bot: "0%",    shift: "0%", scale: 1.00 },
+      espresso:        { label: "إسبرسو",                   top: "11%", bot: "28%",   shift: "7%", scale: 1.40 },
+      latte:           { label: "لاتيه",                    top: "14%", bot: "20%",   shift: "3%", scale: 1.36 },
+      flatwhite:       { label: "فلات وايت",                top: "0%",  bot: "0%",    shift: "0%", scale: 1.00 },
+      cortado:         { label: "كورتادو",                  top: "0%",  bot: "0%",    shift: "0%", scale: 1.00 },
+      spanishlatte:    { label: "سبانش لاتيه",              top: "14%", bot: "20%",   shift: "3%", scale: 1.36 },
+      v60:             { label: "V60 قهوة مقطرة (والاكسترا)", top: "12%", bot: "22%", shift: "5%", scale: 1.35 },
+      matcha:          { label: "ماتشا فانيلا",             top: "13%", bot: "20.5%", shift: "4%", scale: 1.35 },
+      icetea:          { label: "ايس تي",                   top: "6%",  bot: "25%",   shift: "7%", scale: 1.34 },
+      mojito:          { label: "موهيتو",                   top: "14%", bot: "20%",   shift: "3%", scale: 1.36 },
+      water:           { label: "ماء (نوفا)",               top: "0%",  bot: "0%",    shift: "0%", scale: 1.00 },
+      brownies:        { label: "براونيز بلجيكي",           top: "0%",  bot: "0%",    shift: "0%", scale: 1.00 },
+      belgiancookies:  { label: "كوكيز بالجيكي",            top: "13%", bot: "25%",   shift: "5%", scale: 1.34 },
+      puddingcookies:  { label: "بودنق كوكيز",              top: "14%", bot: "21%",   shift: "4%", scale: 1.34 },
+      puddingbrownies: { label: "بودينق براونيز",           top: "0%",  bot: "0%",    shift: "0%", scale: 1.00 },
+      cheesepecan:     { label: "تشيز بيكان",               top: "0%",  bot: "0%",    shift: "0%", scale: 1.00 },
+      coffeebox:       { label: "بوكس القهوة",              top: "0%",  bot: "0%",    shift: "0%", scale: 1.00 },
+      iceteabox:       { label: "بوكس ايس تي توت كركديه",   top: "0%",  bot: "0%",    shift: "0%", scale: 1.00 }
+    };
 
-    // --- Updated Menu Items ---
     const menuItems = [
-      { id: 1, name: "قهوة اليوم", category: "drinks", price: 5.80, best: true, hasTemp: true, calories: "50 سعرة", desc: "قهوة سوداء طازجة محضرة يومياً من محاصيل مختصة (حار أو بارد).", type: "hotCup" },
-      { id: 2, name: "قهوة اليوم (حجم اكسترا)", category: "drinks", price: 8.90, best: false, hasTemp: true, calories: "65 سعرة", desc: "حجم أكبر من قهوة اليوم المختصة بنكهتها الغنية والمنعشة.", type: "tallColdCup" },
-      { id: 3, name: "أمريكانو", category: "drinks", price: 5.80, best: false, hasTemp: true, calories: "65 سعرة", desc: "قهوة أمريكانو سادة غنية ومعتدلة القوة لمحبي القهوة الصافية.", type: "hotCup" },
-      { id: 4, name: "إسبرسو", category: "drinks", price: 6.00, best: false, hasTemp: false, calories: "10 سعرات", desc: "شوت إسبرسو ساخن مركز بقوام كريمي وطعم قهوة أصيل.", type: "espressoCup" },
-      { id: 5, name: "لاتيه", category: "drinks", price: 8.80, best: false, hasTemp: true, calories: "170 سعرة", desc: "قهوة الإسبريسو مع الحليب بنكهة ناعمة ومتوازنة (حار أو بارد).", type: "hotCup" },
-      { id: 6, name: "فلات وايت", category: "drinks", price: 8.80, best: false, hasTemp: false, calories: "140 سعرة", desc: "دبل شوت إسبرسو مع حليب مبخر بقوام مخملي ناعم.", type: "hotCup" },
-      { id: 7, name: "كورتادو", category: "drinks", price: 8.80, best: false, hasTemp: false, calories: "90 سعرة", desc: "توازن مثالي بين الإسبريسو المركز والحليب الدافئ.", type: "espressoCup" },
-      { id: 8, name: "سبانش لاتيه", category: "drinks", price: 9.80, best: false, hasTemp: true, calories: "225 سعرة", desc: "إسبريسو مع الحليب الطازج والحليب المكثف المحلى (حار أو بارد).", type: "tallColdCup" },
-      { id: 9, name: "V60 قهوة مقطرة", category: "drinks", price: 13.00, best: false, hasTemp: true, calories: "15 سعرة", desc: "قهوة إثيوبية مقطرة يدوياً تبرز إيحاءات الفواكه والزهور.", type: "hotCup" },
-      { id: 10, name: "قهوة مقطرة اكسترا (V60)", category: "drinks", price: 16.00, best: false, hasTemp: true, calories: "20 سعرة", desc: "حجم اكسترا من القهوة المقطرة بعناية من أجود أنواع البن المختص.", type: "tallColdCup" },
-      { id: 11, name: "ماتشا فانيلا", category: "drinks", price: 11.80, best: true, hasTemp: false, calories: "180 سعرة", desc: "ماتشا فاخرة مخفوقة بعناية مع الحليب الكريمي ولمسة فانيلا مثلجة.", type: "matchaCup" },
-      { id: 12, name: "ايس تي", category: "drinks", price: 8.80, best: true, hasTemp: false, calories: "70 سعرة", desc: "شاي مثلج منعش بنكهة التوت والكركديه البارد.", type: "iceCup" },
-      { id: 13, name: "موهيتو", category: "drinks", price: 8.80, best: false, hasTemp: false, calories: "160 سعرة", desc: "صودا منعشة ممزوجة بنكهة الفراولة والنعناع والليمون.", type: "tallColdCup" },
-      { id: 14, name: "ماء (نوفا)", category: "drinks", price: 1.00, best: false, hasTemp: false, calories: "0 سعرة", desc: "عبوة مياه معدنية نقية مبردة.", type: "water" },
-      { id: 15, name: "براونيز بلجيكي", category: "sweets", price: 6.80, best: false, calories: "140 سعرة", desc: "براونيز غني بالشوكولاتة البلجيكية، قوام رطب وطعم لا يقاوم.", type: "brownie" },
-      { id: 16, name: "كوكيز بالجيكي", category: "sweets", price: 6.80, best: false, calories: "120 سعرة", desc: "كوكيز طازج هش من الأطراف ومحشو بالشوكولاتة البلجيكية الذائبة.", type: "cookie" },
-      { id: 17, name: "بودنق كوكيز", category: "sweets", price: 9.80, best: true, calories: "220 سعرة", desc: "طبقات كوكيز دافئة بقوام كريمي ناعم يشبه البودينق وغني بالشوكولاتة.", type: "pudding" },
-      { id: 18, name: "بودينق براونيز", category: "sweets", price: 9.80, best: false, calories: "360 سعرة", desc: "قطع براونيز بالشوكولاتة البلجيكية ممزوجة بصوص البودينق الكريمي الفاخر.", type: "puddingBrownie" },
-      { id: 19, name: "تشيز بيكان", category: "sweets", price: 13.80, best: true, calories: "170 سعرة", desc: "تشيز كيك كريمي بقاعدة بسكويت مقرمشة مغطى بالكراميل وقطع البيكان.", type: "pecanBox" },
-      { id: 20, name: "بوكس القهوة", category: "boxes", price: 34.00, best: false, hasTemp: true, calories: "120 سعرة", desc: "صندوق مثالي لجمعات الشتاء يحتوي على قهوة اليوم المختصة مع 6 أكواب.", type: "coffeeBox" },
-      { id: 21, name: "بوكس ايس تي توت كركديه", category: "boxes", price: 34.00, best: false, calories: "350 سعرة", desc: "بوكس مشروب ايس تي توت كركديه المثلج المنعش مع 6 أكواب للمشاركة.", type: "iceTeaBox" }
+      { id: 1,  name: "قهوة اليوم", category: "drinks", price: 5.80, best: false, hasTemp: true, calories: "50 سعرة", desc: "قهوة سوداء طازجة محضرة يومياً من محاصيل مختصة (حار أو بارد).", type: "hotCup", photoKey: "coffeetoday" },
+      { id: 2,  name: "قهوة اليوم (حجم اكسترا)", category: "drinks", price: 8.90, best: false, hasTemp: true, calories: "65 سعرة", desc: "حجم أكبر من قهوة اليوم المختصة بنكهتها الغنية والمنعشة.", type: "tallColdCup", photoKey: "coffeetoday" },
+      { id: 3,  name: "أمريكانو", category: "drinks", price: 5.80, best: false, hasTemp: true, calories: "65 سعرة", desc: "قهوة أمريكانو سادة غنية ومعتدلة القوة لمحبي القهوة الصافية.", type: "hotCup", photoKey: "americano" },
+      { id: 4,  name: "إسبرسو", category: "drinks", price: 6.00, best: false, hasTemp: false, calories: "10 سعرات", desc: "شوت إسبرسو ساخن مركز بقوام كريمي وطعم قهوة أصيل.", type: "espressoCup", photoKey: "espresso" },
+      { id: 5,  name: "لاتيه", category: "drinks", price: 8.80, best: false, hasTemp: true, calories: "170 سعرة", desc: "قهوة الإسبريسو مع الحليب بنكهة ناعمة ومتوازنة (حار أو بارد).", type: "hotCup", photoKey: "latte" },
+      { id: 6,  name: "فلات وايت", category: "drinks", price: 8.80, best: false, hasTemp: false, calories: "140 سعرة", desc: "دبل شوت إسبرسو مع حليب مبخر بقوام مخملي ناعم.", type: "hotCup", photoKey: "flatwhite" },
+      { id: 7,  name: "كورتادو", category: "drinks", price: 8.80, best: false, hasTemp: false, calories: "90 سعرة", desc: "توازن مثالي بين الإسبريسو المركز والحليب الدافئ.", type: "espressoCup", photoKey: "cortado" },
+      { id: 8,  name: "سبانش لاتيه", category: "drinks", price: 9.80, best: false, hasTemp: true, calories: "225 سعرة", desc: "إسبريسو مع الحليب الطازج والحليب المكثف المحلى (حار أو بارد).", type: "tallColdCup", photoKey: "spanishlatte" },
+      { id: 9,  name: "V60 قهوة مقطرة", category: "drinks", price: 13.00, best: true, hasTemp: true, calories: "15 سعرة", desc: "قهوة إثيوبية مقطرة يدوياً تبرز إيحاءات الفواكه والزهور.", type: "hotCup", photoKey: "v60" },
+      { id: 10, name: "قهوة مقطرة اكسترا (V60)", category: "drinks", price: 16.00, best: false, hasTemp: true, calories: "20 سعرة", desc: "حجم اكسترا من القهوة المقطرة بعناية من أجود أنواع البن المختص.", type: "tallColdCup", photoKey: "v60" },
+      { id: 11, name: "ماتشا فانيلا", category: "drinks", price: 11.80, best: true, hasTemp: false, calories: "180 سعرة", desc: "ماتشا فاخرة مخفوقة بعناية مع الحليب الكريمي ولمسة فانيلا مثلجة.", type: "matchaCup", photoKey: "matcha" },
+      { id: 12, name: "ايس تي", category: "drinks", price: 8.80, best: false, hasTemp: false, calories: "70 سعرة", desc: "شاي مثلج منعش بنكهة التوت والكركديه البارد.", type: "iceCup", photoKey: "icetea" },
+      { id: 13, name: "موهيتو", category: "drinks", price: 8.80, best: false, hasTemp: false, calories: "160 سعرة", desc: "صودا منعشة ممزوجة بنكهة الفراولة والنعناع والليمون.", type: "tallColdCup", photoKey: "mojito" },
+      { id: 14, name: "ماء (نوفا)", category: "drinks", price: 1.00, best: false, hasTemp: false, calories: "0 سعرة", desc: "عبوة مياه معدنية نقية مبردة.", type: "water", photoKey: "water" },
+      { id: 15, name: "براونيز بلجيكي", category: "sweets", price: 6.80, best: false, calories: "140 سعرة", desc: "براونيز غني بالشوكولاتة البلجيكية، قوام رطب وطعم لا يقاوم.", type: "brownie", photoKey: "brownies" },
+      { id: 16, name: "كوكيز بالجيكي", category: "sweets", price: 6.80, best: false, calories: "120 سعرة", desc: "كوكيز طازج هش من الأطراف ومحشو بالشوكولاتة البلجيكية الذائبة.", type: "cookie", photoKey: "belgiancookies" },
+      { id: 17, name: "بودنق كوكيز", category: "sweets", price: 9.80, best: true, calories: "220 سعرة", desc: "طبقات كوكيز دافئة بقوام كريمي ناعم يشبه البودينق وغني بالشوكولاتة.", type: "pudding", photoKey: "puddingcookies" },
+      { id: 18, name: "بودينق براونيز", category: "sweets", price: 9.80, best: false, calories: "360 سعرة", desc: "قطع براونيز بالشوكولاتة البلجيكية ممزوجة بصوص البودينق الكريمي الفاخر.", type: "puddingBrownie", photoKey: "puddingbrownies" },
+      { id: 19, name: "تشيز بيكان", category: "sweets", price: 13.80, best: false, calories: "170 سعرة", desc: "تشيز كيك كريمي بقاعدة بسكويت مقرمشة مغطى بالكراميل وقطع البيكان.", type: "pecanBox", photoKey: "cheesepecan" },
+      { id: 20, name: "بوكس القهوة", category: "boxes", price: 34.00, best: false, hasTemp: true, calories: "120 سعرة", desc: "صندوق مثالي لجمعات الشتاء يحتوي على قهوة اليوم المختصة مع 6 أكواب.", type: "coffeeBox", photoKey: "coffeebox" },
+      { id: 21, name: "بوكس ايس تي توت كركديه", category: "boxes", price: 34.00, best: false, calories: "350 سعرة", desc: "بوكس مشروب ايس تي توت كركديه المثلج المنعش مع 6 أكواب للمشاركة.", type: "iceTeaBox", photoKey: "iceteabox" }
     ];
 
     let currentFilter = "all";
     let selectedTemp = {};
     let cart = [];
-
     menuItems.forEach(item => { if (item.hasTemp) selectedTemp[item.id] = "حار"; });
 
     function setTemp(id, temp) { selectedTemp[id] = temp; renderMenu(); }
 
+    function raaCupStamp(x, y, size, color) {
+      return `<svg x="${x}" y="${y}" width="${size}" height="${size}" viewBox="52 8 232 248"><use href="#raa-original-mark" fill="${color}"/></svg>`;
+    }
+
     function getIllustrationSVG(type) {
       switch (type) {
-        case "hotCup": return `<svg width="92" height="106" viewBox="0 0 100 115"><ellipse cx="50" cy="105" rx="28" ry="5" fill="rgba(94,35,17,0.12)"/><path d="M22 25 L78 25 L70 100 C70 103 30 103 30 100 Z" fill="#7DD3EC" stroke="#5E2311" stroke-width="2.5"/><ellipse cx="50" cy="25" rx="28" ry="7" fill="#5E2311"/><ellipse cx="50" cy="25" rx="23" ry="5" fill="#3B1408"/><text x="50" y="69" text-anchor="middle" fill="#5E2311" font-weight="900" font-size="18" font-family="Cairo">راء</text></svg>`;
-        case "espressoCup": return `<svg width="92" height="98" viewBox="0 0 100 105"><ellipse cx="50" cy="92" rx="28" ry="5" fill="rgba(94,35,17,0.12)"/><path d="M20 40 L80 40 L72 86 C72 90 28 90 28 86 Z" fill="#7DD3EC" stroke="#5E2311" stroke-width="2.5"/><ellipse cx="50" cy="40" rx="30" ry="8" fill="#FFF" stroke="#5E2311" stroke-width="2"/><ellipse cx="50" cy="41" rx="24" ry="5.5" fill="#4A1A0C"/><text x="50" y="71" text-anchor="middle" fill="#5E2311" font-weight="900" font-size="17" font-family="Cairo">راء</text></svg>`;
-        case "iceCup": return `<svg width="92" height="106" viewBox="0 0 100 115"><ellipse cx="50" cy="105" rx="26" ry="5" fill="rgba(94,35,17,0.12)"/><path d="M24 30 L76 30 L69 100 C69 103 31 103 31 100 Z" fill="#7DD3EC" stroke="#5E2311" stroke-width="2.5"/><ellipse cx="50" cy="30" rx="26" ry="6" fill="#B52B49"/><rect x="38" y="24" width="10" height="8" rx="2" fill="#E2F6FC" opacity="0.8"/><rect x="53" y="25" width="9" height="7" rx="2" fill="#E2F6FC" opacity="0.8"/><text x="50" y="72" text-anchor="middle" fill="#5E2311" font-weight="900" font-size="18" font-family="Cairo">راء</text></svg>`;
-        case "tallColdCup": return `<svg width="88" height="110" viewBox="0 0 100 120"><ellipse cx="50" cy="112" rx="24" ry="4.5" fill="rgba(94,35,17,0.12)"/><path d="M28 24 L72 24 L66 106 C66 109 34 109 34 106 Z" fill="#F9E7D2" stroke="#5E2311" stroke-width="2.2"/><path d="M31 62 L69 62 L66 106 C66 109 34 109 34 106 Z" fill="#D5734E" opacity="0.65"/><path d="M25 24 Q50 16 75 24 Z" fill="#E2F6FC" stroke="#5E2311" stroke-width="2"/><rect x="48" y="6" width="4.5" height="22" rx="2" fill="#5E2311"/><text x="50" y="76" text-anchor="middle" fill="#7DD3EC" font-weight="900" font-size="18" font-family="Cairo">راء</text></svg>`;
-        case "matchaCup": return `<svg width="88" height="110" viewBox="0 0 100 120"><ellipse cx="50" cy="112" rx="24" ry="4.5" fill="rgba(94,35,17,0.12)"/><path d="M28 24 L72 24 L66 106 C66 109 34 109 34 106 Z" fill="#6BBF73" stroke="#5E2311" stroke-width="2.2"/><path d="M25 24 Q50 16 75 24 Z" fill="#E2F6FC" stroke="#5E2311" stroke-width="2"/><rect x="48" y="6" width="4.5" height="22" rx="2" fill="#5E2311"/><rect x="36" y="40" width="11" height="11" rx="2" fill="#FFF" opacity="0.4"/><text x="50" y="76" text-anchor="middle" fill="#E2F6FC" font-weight="900" font-size="18" font-family="Cairo">راء</text></svg>`;
-        case "water": return `<svg width="75" height="108" viewBox="0 0 90 120"><ellipse cx="45" cy="110" rx="20" ry="4" fill="rgba(94,35,17,0.12)"/><rect x="36" y="14" width="18" height="9" rx="2" fill="#1F88C9"/><path d="M36 23 L26 40 L26 104 C26 108 64 108 64 104 L64 40 L54 23 Z" fill="#CFEFFC" stroke="#2D7DA8" stroke-width="2.2"/><rect x="26" y="54" width="38" height="26" fill="#2196F3" opacity="0.75"/><text x="45" y="71" text-anchor="middle" fill="#FFF" font-weight="800" font-size="11" font-family="Cairo">مياه</text></svg>`;
-        case "brownie": return `<svg width="96" height="102" viewBox="0 0 110 110"><rect x="26" y="18" width="58" height="58" rx="8" fill="#4A1E10" stroke="#3B1408" stroke-width="2.5"/><circle cx="42" cy="34" r="6" fill="#C89F7B"/><circle cx="65" cy="44" r="7" fill="#D9B491"/><path d="M18 65 Q55 44 92 65 L88 96 L22 96 Z" fill="#7DD3EC" stroke="#5E2311" stroke-width="2.2"/><text x="55" y="84" text-anchor="middle" fill="#C97A2B" font-weight="900" font-size="17" font-family="Cairo">راء</text></svg>`;
-        case "cookie": return `<svg width="100" height="100" viewBox="0 0 110 110"><ellipse cx="55" cy="95" rx="36" ry="6" fill="rgba(94,35,17,0.14)"/><ellipse cx="55" cy="70" rx="34" ry="16" fill="#D59A5A" stroke="#5E2311" stroke-width="2.2"/><ellipse cx="55" cy="44" rx="32" ry="17" fill="#E3AB6D" stroke="#5E2311" stroke-width="2.2"/><path d="M35 48 Q55 68 75 48 Q72 82 55 86 Q38 82 35 48 Z" fill="#4E2110"/><circle cx="42" cy="38" r="3.5" fill="#4E2110"/><circle cx="66" cy="40" r="4" fill="#4E2110"/></svg>`;
-        case "pudding": return `<svg width="92" height="104" viewBox="0 0 100 110"><ellipse cx="50" cy="100" rx="26" ry="5" fill="rgba(94,35,17,0.12)"/><path d="M24 34 L76 34 L69 94 C69 98 31 98 31 94 Z" fill="#FFF" stroke="#5E2311" stroke-width="2.3"/><path d="M30 82 L70 82 L69 94 C69 98 31 98 31 94 Z" fill="#C97A2B"/><ellipse cx="50" cy="34" rx="26" ry="8" fill="#6E351B"/><path d="M34 34 Q50 48 66 34" fill="#D59A5A"/><text x="50" y="68" text-anchor="middle" fill="#C97A2B" font-weight="900" font-size="16" font-family="Cairo">راء</text></svg>`;
-        case "puddingBrownie": return `<svg width="92" height="104" viewBox="0 0 100 110"><ellipse cx="50" cy="100" rx="26" ry="5" fill="rgba(94,35,17,0.12)"/><path d="M24 34 L76 34 L69 94 C69 98 31 98 31 94 Z" fill="#FFF" stroke="#5E2311" stroke-width="2.3"/><path d="M30 82 L70 82 L69 94 C69 98 31 98 31 94 Z" fill="#4A1E10"/><ellipse cx="50" cy="34" rx="26" ry="8" fill="#3B1408"/><rect x="40" y="25" width="12" height="10" rx="2" fill="#6E351B" transform="rotate(-10 40 25)"/><rect x="52" y="27" width="11" height="9" rx="2" fill="#4A1E10" transform="rotate(12 52 27)"/><text x="50" y="68" text-anchor="middle" fill="#5E2311" font-weight="900" font-size="16" font-family="Cairo">راء</text></svg>`;
-        case "pecanBox": return `<svg width="106" height="102" viewBox="0 0 120 110"><rect x="20" y="42" width="80" height="46" rx="8" fill="#C97A2B" stroke="#5E2311" stroke-width="2.4"/><rect x="27" y="48" width="66" height="30" rx="5" fill="#F6E0B5"/><ellipse cx="45" cy="63" rx="8" ry="5" fill="#7A3A18"/><ellipse cx="64" cy="60" rx="9" ry="5" fill="#7A3A18"/><ellipse cx="78" cy="65" rx="7" ry="4" fill="#7A3A18"/><path d="M20 42 L55 18 L100 28 L88 42 Z" fill="#7DD3EC" stroke="#5E2311" stroke-width="2.2"/><text x="60" y="34" text-anchor="middle" fill="#C97A2B" font-weight="900" font-size="12" font-family="Cairo">راء</text></svg>`;
-        case "coffeeBox": return `<svg width="112" height="105" viewBox="0 0 130 115"><ellipse cx="65" cy="105" rx="46" ry="6" fill="rgba(94,35,17,0.12)"/><rect x="22" y="34" width="62" height="62" rx="10" fill="#7DD3EC" stroke="#5E2311" stroke-width="2.5"/><path d="M40 34 C40 20 66 20 66 34" fill="none" stroke="#5E2311" stroke-width="3.5"/><text x="53" y="70" text-anchor="middle" fill="#5E2311" font-weight="900" font-size="18" font-family="Cairo">راء</text><path d="M90 54 L112 54 L109 94 L93 94 Z" fill="#FAD689" stroke="#5E2311" stroke-width="2"/><path d="M94 46 L116 46 L113 86 L97 86 Z" fill="#7DD3EC" stroke="#5E2311" stroke-width="2"/></svg>`;
-        case "iceTeaBox": return `<svg width="112" height="105" viewBox="0 0 130 115"><ellipse cx="65" cy="105" rx="46" ry="6" fill="rgba(94,35,17,0.12)"/><rect x="22" y="34" width="62" height="62" rx="10" fill="#B52B49" stroke="#5E2311" stroke-width="2.5"/><path d="M40 34 C40 20 66 20 66 34" fill="none" stroke="#5E2311" stroke-width="3.5"/><text x="53" y="70" text-anchor="middle" fill="#FAD689" font-weight="900" font-size="18" font-family="Cairo">راء</text><path d="M90 54 L112 54 L109 94 L93 94 Z" fill="#7DD3EC" stroke="#5E2311" stroke-width="2"/><ellipse cx="101" cy="54" rx="11" ry="3.5" fill="#B52B49"/></svg>`;
+        case "hotCup": return `<svg width="102" height="118" viewBox="0 0 110 125"><ellipse cx="55" cy="112" rx="30" ry="6" fill="rgba(43,15,7,0.12)"/><path d="M24 28 L86 28 L77 106 C76 111 34 111 33 106 Z" fill="#7DD3EC" stroke="#4A1B0D" stroke-width="2.6"/><ellipse cx="55" cy="28" rx="31" ry="8" fill="#5E2311"/><ellipse cx="55" cy="28" rx="25" ry="5.5" fill="#2E0F06"/>${raaCupStamp(37, 50, 36, "#5E2311")}</svg>`;
+        case "espressoCup": return `<svg width="100" height="110" viewBox="0 0 110 115"><ellipse cx="55" cy="100" rx="30" ry="6" fill="rgba(43,15,7,0.12)"/><path d="M22 44 L88 44 L79 93 C78 98 32 98 31 93 Z" fill="#7DD3EC" stroke="#4A1B0D" stroke-width="2.6"/><ellipse cx="55" cy="44" rx="33" ry="9" fill="#FFFDF8" stroke="#4A1B0D" stroke-width="2.2"/><ellipse cx="55" cy="45" rx="26" ry="6" fill="#421709"/>${raaCupStamp(39, 55, 32, "#5E2311")}</svg>`;
+        case "iceCup": return `<svg width="102" height="118" viewBox="0 0 110 125"><ellipse cx="55" cy="112" rx="28" ry="6" fill="rgba(43,15,7,0.12)"/><path d="M26 32 L84 32 L76 106 C75 110 35 110 34 106 Z" fill="#7DD3EC" stroke="#4A1B0D" stroke-width="2.6"/><ellipse cx="55" cy="32" rx="29" ry="7" fill="#A81F3E"/>${raaCupStamp(37, 52, 36, "#5E2311")}</svg>`;
+        case "tallColdCup": return `<svg width="96" height="120" viewBox="0 0 110 130"><ellipse cx="55" cy="120" rx="26" ry="5.5" fill="rgba(43,15,7,0.12)"/><path d="M30 26 L80 26 L73 114 C72 117 38 117 37 114 Z" fill="#FFF2DF" stroke="#4A1B0D" stroke-width="2.4"/><path d="M33 66 L77 66 L73 114 C72 117 38 117 37 114 Z" fill="#C96B42" opacity="0.72"/><path d="M26 26 Q55 15 84 26 Z" fill="#E4F6FC" stroke="#4A1B0D" stroke-width="2.2"/><rect x="52.5" y="6" width="5" height="24" rx="2.5" fill="#4A1B0D"/>${raaCupStamp(38, 56, 34, "#7DD3EC")}</svg>`;
+        case "matchaCup": return `<svg width="96" height="120" viewBox="0 0 110 130"><ellipse cx="55" cy="120" rx="26" ry="5.5" fill="rgba(43,15,7,0.12)"/><path d="M30 26 L80 26 L73 114 C72 117 38 117 37 114 Z" fill="#6EC274" stroke="#4A1B0D" stroke-width="2.4"/><path d="M26 26 Q55 15 84 26 Z" fill="#E4F6FC" stroke="#4A1B0D" stroke-width="2.2"/><rect x="52.5" y="6" width="5" height="24" rx="2.5" fill="#4A1B0D"/>${raaCupStamp(38, 56, 34, "#E4F6FC")}</svg>`;
+        case "water": return `<svg width="82" height="118" viewBox="0 0 90 125"><ellipse cx="45" cy="116" rx="22" ry="4.5" fill="rgba(23,46,63,0.12)"/><rect x="36" y="14" width="18" height="9" rx="2.5" fill="#187EC2"/><path d="M36 23 L25 42 L25 108 C25 113 65 113 65 108 L65 42 L54 23 Z" fill="#D5F1FC" stroke="#2876A3" stroke-width="2.3"/><rect x="25" y="56" width="40" height="28" fill="#1F8CD1" opacity="0.82"/><text x="45" y="74" text-anchor="middle" fill="#FFF" font-weight="800" font-size="11.5" font-family="Cairo">مياه</text></svg>`;
+        case "brownie": return `<svg width="106" height="112" viewBox="0 0 120 115"><ellipse cx="60" cy="105" rx="38" ry="5.5" fill="rgba(43,15,7,0.12)"/><rect x="29" y="16" width="62" height="62" rx="10" fill="#4A1D0F" stroke="#2F0F05" stroke-width="2.5"/><circle cx="46" cy="34" r="6.5" fill="#CCA480"/><circle cx="71" cy="44" r="7.5" fill="#DEB996"/><path d="M18 68 Q60 45 102 68 L97 100 L23 100 Z" fill="#7DD3EC" stroke="#4A1B0D" stroke-width="2.4"/>${raaCupStamp(45, 65, 30, "#C97A2B")}</svg>`;
+        case "cookie": return `<svg width="108" height="110" viewBox="0 0 120 115"><ellipse cx="60" cy="100" rx="38" ry="6.5" fill="rgba(43,15,7,0.14)"/><ellipse cx="60" cy="73" rx="36" ry="17" fill="#D59A5A" stroke="#4A1B0D" stroke-width="2.4"/><ellipse cx="60" cy="45" rx="34" ry="18" fill="#E6B072" stroke="#4A1B0D" stroke-width="2.4"/><path d="M38 50 Q60 72 82 50 Q79 86 60 90 Q41 86 38 50 Z" fill="#461B0C"/></svg>`;
+        case "pudding": return `<svg width="102" height="114" viewBox="0 0 110 115"><ellipse cx="55" cy="105" rx="28" ry="5.5" fill="rgba(43,15,7,0.12)"/><path d="M26 35 L84 35 L76 98 C75 103 35 103 34 98 Z" fill="#FFFDF9" stroke="#4A1B0D" stroke-width="2.4"/><path d="M33 84 L77 84 L76 98 C75 103 35 103 34 98 Z" fill="#C97A2B"/><ellipse cx="55" cy="35" rx="29" ry="9" fill="#6E351B"/>${raaCupStamp(40, 48, 30, "#C97A2B")}</svg>`;
+        case "puddingBrownie": return `<svg width="102" height="114" viewBox="0 0 110 115"><ellipse cx="55" cy="105" rx="28" ry="5.5" fill="rgba(43,15,7,0.12)"/><path d="M26 35 L84 35 L76 98 C75 103 35 103 34 98 Z" fill="#FFFDF9" stroke="#4A1B0D" stroke-width="2.4"/><path d="M33 84 L77 84 L76 98 C75 103 35 103 34 98 Z" fill="#4A1D0F"/><ellipse cx="55" cy="35" rx="29" ry="9" fill="#3B1408"/>${raaCupStamp(40, 48, 30, "#4A1B0D")}</svg>`;
+        case "pecanBox": return `<svg width="114" height="110" viewBox="0 0 125 115"><ellipse cx="62" cy="100" rx="44" ry="6" fill="rgba(43,15,7,0.12)"/><rect x="20" y="44" width="84" height="48" rx="9" fill="#C97A2B" stroke="#4A1B0D" stroke-width="2.5"/><rect x="28" y="50" width="68" height="32" rx="6" fill="#F8E4BD"/><path d="M20 44 L56 18 L104 28 L91 44 Z" fill="#7DD3EC" stroke="#4A1B0D" stroke-width="2.4"/>${raaCupStamp(52, 22, 20, "#C97A2B")}</svg>`;
+        case "coffeeBox": return `<svg width="120" height="114" viewBox="0 0 135 120"><ellipse cx="67" cy="110" rx="48" ry="6" fill="rgba(43,15,7,0.12)"/><rect x="22" y="34" width="64" height="66" rx="12" fill="#7DD3EC" stroke="#4A1B0D" stroke-width="2.6"/><path d="M40 34 C40 18 68 18 68 34" fill="none" stroke="#4A1B0D" stroke-width="3.6"/>${raaCupStamp(36, 48, 36, "#5E2311")}<path d="M93 56 L116 56 L113 98 L96 98 Z" fill="#FAD689" stroke="#4A1B0D" stroke-width="2.2"/><path d="M97 46 L120 46 L117 88 L100 88 Z" fill="#7DD3EC" stroke="#4A1B0D" stroke-width="2.2"/></svg>`;
+        case "iceTeaBox": return `<svg width="120" height="114" viewBox="0 0 135 120"><ellipse cx="67" cy="110" rx="48" ry="6" fill="rgba(43,15,7,0.12)"/><rect x="22" y="34" width="64" height="66" rx="12" fill="#A81F3E" stroke="#4A1B0D" stroke-width="2.6"/><path d="M40 34 C40 18 68 18 68 34" fill="none" stroke="#4A1B0D" stroke-width="3.6"/>${raaCupStamp(36, 48, 36, "#FAD689")}<path d="M93 56 L116 56 L113 98 L96 98 Z" fill="#7DD3EC" stroke="#4A1B0D" stroke-width="2.2"/><ellipse cx="104.5" cy="56" rx="11.5" ry="3.8" fill="#A81F3E"/></svg>`;
       }
     }
 
-    function createCardHTML(item) {
+    function getVisualHTML(item) {
+      const cfg = photoConfigs[item.photoKey];
+      const src = customPhotos[item.photoKey] || `images/${item.photoKey}.png`;
+      const styleVars = `--cut-top:${cfg.top};--cut-bot:${cfg.bot};--shift-y:${cfg.shift};--img-scale:${cfg.scale};`;
+      return `
+        <div class="photo-stage">
+          <img class="product-real-img" style="${styleVars}" src="${src}" alt="${item.name}"
+               data-key="${item.photoKey}" data-ext="0"
+               onerror="handlePhotoFallback(this, '${item.type}')">
+        </div>`;
+    }
+
+    function handlePhotoFallback(img, fallbackType) {
+      const key = img.dataset.key;
+      if (customPhotos[key]) return;
+      const exts = ["jpg", "jpeg", "webp"];
+      const idx = parseInt(img.dataset.ext || "0", 10);
+      if (idx < exts.length) {
+        img.dataset.ext = idx + 1;
+        img.src = `images/${key}.${exts[idx]}`;
+      } else {
+        img.parentElement.outerHTML = `<div class="svg-fallback-wrap">${getIllustrationSVG(fallbackType)}</div>`;
+        if (Object.keys(customPhotos).length === 0) {
+          document.getElementById("photoSetupBanner").classList.add("visible");
+        }
+      }
+    }
+
+    function createCardHTML(item, idx) {
       const tempChoice = selectedTemp[item.id] || "حار";
       return `
-        <article class="menu-card">
-          ${item.best ? `<div class="best-badge">⭐ Best الأكثر طلباً</div>` : ""}
-          ${item.calories ? `<div class="cal-badge">${item.calories}</div>` : ""}
-          <div class="item-visual">${getIllustrationSVG(item.type)}</div>
+        <article class="menu-card" style="animation-delay:${Math.min(idx * 0.04, 0.35)}s">
+          ${item.best ? `<div class="best-badge">⭐ الأكثر طلباً</div>` : ""}
+          <div class="item-visual" onclick="openQuickView(${item.id})">
+            ${getVisualHTML(item)}
+            ${item.calories ? `<div class="cal-badge">${item.calories}</div>` : ""}
+            <span class="zoom-hint">معاينة ↗</span>
+          </div>
           <div class="item-info">
-            <h4>${item.name}</h4>
+            <h4 onclick="openQuickView(${item.id})">${item.name}</h4>
             <p>${item.desc}</p>
           </div>
           ${item.hasTemp ? `
@@ -943,14 +842,91 @@
             </div>
           ` : ""}
           <div class="item-footer">
-            <div class="price-tag">
-              <strong>${item.price.toFixed(2)}</strong>
-              <span>ر.س</span>
-            </div>
-            <button class="add-btn" onclick="addToCart(${item.id})">+ إضافة</button>
+            <div class="price-tag"><strong>${item.price.toFixed(2)}</strong><span>ر.س</span></div>
+            <button type="button" class="add-btn" onclick="addToCart(${item.id})">+ أضف للطلب</button>
           </div>
-        </article>
+        </article>`;
+    }
+
+    function openQuickView(id) {
+      const item = menuItems.find(i => i.id === id);
+      if (!item) return;
+      const tempChoice = selectedTemp[item.id] || "حار";
+      document.getElementById("qvTitle").textContent = item.name;
+      document.getElementById("qvBody").innerHTML = `
+        <div class="qv-visual">${getVisualHTML(item)}</div>
+        <div class="qv-meta">
+          <div class="qv-price">${item.price.toFixed(2)} <span style="font-size:0.9rem;color:var(--text-muted)">ر.س</span></div>
+          ${item.calories ? `<span style="background:var(--winter-frost);padding:4px 12px;border-radius:50px;font-size:0.8rem;font-weight:700;color:var(--winter-night);">${item.calories}</span>` : ""}
+        </div>
+        <p style="color:var(--text-muted);font-size:0.94rem;margin-bottom:16px;">${item.desc}</p>
+        ${item.hasTemp ? `
+          <div class="temp-selector" style="margin-bottom:16px;">
+            <button type="button" class="temp-pill ${tempChoice === 'حار' ? 'active-hot' : ''}" onclick="setTemp(${item.id}, 'حار'); openQuickView(${item.id});">🔥 حار</button>
+            <button type="button" class="temp-pill ${tempChoice === 'بارد' ? 'active-cold' : ''}" onclick="setTemp(${item.id}, 'بارد'); openQuickView(${item.id});">🧊 بارد</button>
+          </div>` : ""}
+        <button type="button" class="checkout-btn" onclick="addToCart(${item.id}); closeQuickView();">إضافة إلى سلة الطلبات</button>
       `;
+      document.getElementById("qvModal").classList.add("open");
+    }
+    function closeQuickView() { document.getElementById("qvModal").classList.remove("open"); }
+
+    function openPhotoMgr() {
+      const list = document.getElementById("mgrList");
+      list.innerHTML = Object.entries(photoConfigs).map(([key, cfg]) => `
+        <div class="mgr-row">
+          <div class="mgr-row-info">
+            <img class="mgr-thumb ${customPhotos[key] ? 'has-img' : ''}" src="${customPhotos[key] || ''}" alt="">
+            <span>${cfg.label}</span>
+          </div>
+          <label class="mgr-upload-lbl ${customPhotos[key] ? 'done' : ''}">
+            ${customPhotos[key] ? 'تغيير الصورة ✓' : 'اختر الصورة'}
+            <input type="file" accept="image/*" style="display:none" onchange="uploadProductPhoto(event, '${key}')">
+          </label>
+        </div>
+      `).join("");
+      document.getElementById("mgrModal").classList.add("open");
+    }
+    function closePhotoMgr() { document.getElementById("mgrModal").classList.remove("open"); }
+
+    function uploadProductPhoto(e, key) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        customPhotos[key] = ev.target.result;
+        document.getElementById("photoSetupBanner").classList.remove("visible");
+        openPhotoMgr();
+        renderMenu();
+        showToast(`تم تركيب صورة "${photoConfigs[key].label}" ✓`);
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function exportSiteWithImages() {
+      closePhotoMgr();
+      document.getElementById("photoSetupBanner").classList.remove("visible");
+      const rawHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML.replace(
+        '"__EMBEDDED_PHOTOS_JSON__"',
+        () => JSON.stringify(customPhotos)
+      );
+      const blob = new Blob([rawHtml], { type: "text/html;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "index.html";
+      a.click();
+      URL.revokeObjectURL(a.href);
+      showToast("تم حفظ ملف index.html بالصور مدمجة! ✓");
+    }
+
+    function handleSearch() {
+      document.getElementById("clearSearchBtn").style.display = document.getElementById("searchInput").value ? "flex" : "none";
+      renderMenu();
+    }
+    function clearSearch() {
+      document.getElementById("searchInput").value = "";
+      document.getElementById("clearSearchBtn").style.display = "none";
+      renderMenu();
     }
 
     function renderMenu() {
@@ -964,18 +940,16 @@
         if (currentFilter === "best") return item.best === true;
         return true;
       });
-
       const drinks = filtered.filter(i => i.category === "drinks");
       const sweets = filtered.filter(i => i.category === "sweets");
       const boxes = filtered.filter(i => i.category === "boxes");
-
+      document.getElementById("emptyMenuState").style.display = filtered.length ? "none" : "block";
       document.getElementById("drinks-section").style.display = drinks.length ? "block" : "none";
       document.getElementById("sweets-section").style.display = sweets.length ? "block" : "none";
       document.getElementById("boxes-section").style.display = boxes.length ? "block" : "none";
-
-      document.getElementById("drinksGrid").innerHTML = drinks.map(createCardHTML).join("");
-      document.getElementById("sweetsGrid").innerHTML = sweets.map(createCardHTML).join("");
-      document.getElementById("boxesGrid").innerHTML = boxes.map(createCardHTML).join("");
+      document.getElementById("drinksGrid").innerHTML = drinks.map((item, i) => createCardHTML(item, i)).join("");
+      document.getElementById("sweetsGrid").innerHTML = sweets.map((item, i) => createCardHTML(item, i)).join("");
+      document.getElementById("boxesGrid").innerHTML = boxes.map((item, i) => createCardHTML(item, i)).join("");
     }
 
     function filterMenu(filter) {
@@ -992,6 +966,8 @@
       if (existing) existing.qty += 1;
       else cart.push({ ...item, cartKey, displayName: item.name + tempLabel, qty: 1 });
       updateCartUI();
+      const btn = document.getElementById("cartBtn");
+      btn.classList.remove("bump"); void btn.offsetWidth; btn.classList.add("bump");
       showToast(`تمت إضافة "${item.name}${tempLabel}" للسلة ✓`);
     }
 
@@ -1002,32 +978,33 @@
       if (cart[idx].qty <= 0) cart.splice(idx, 1);
       updateCartUI();
     }
+    function clearCart() { cart = []; updateCartUI(); showToast("تم تفريغ السلة"); }
 
     function updateCartUI() {
       const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
       const totalPrice = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
       document.getElementById("cartCount").textContent = totalQty;
       document.getElementById("cartTotal").textContent = `${totalPrice.toFixed(2)} ر.س`;
-
+      document.getElementById("clearCartBtn").style.display = cart.length ? "inline-block" : "none";
       const bodyEl = document.getElementById("cartBody");
       if (cart.length === 0) {
         bodyEl.innerHTML = `<div class="empty-cart"><span>☕</span><p>سلة طلباتك فارغة حالياً<br>اختر مشروبك أو حلاك المفضل من المنيو</p></div>`;
         return;
       }
-
+      const existingNotes = document.getElementById("orderNotes")?.value || "";
       bodyEl.innerHTML = cart.map(item => `
         <div class="cart-item">
-          <div class="cart-item-info">
-            <h5>${item.displayName}</h5>
-            <span>${(item.price * item.qty).toFixed(2)} ر.س</span>
-          </div>
+          <div class="cart-item-info"><h5>${item.displayName}</h5><span>${(item.price * item.qty).toFixed(2)} ر.س</span></div>
           <div class="qty-controls">
-            <button class="qty-btn" onclick="changeQty('${item.cartKey}', -1)">-</button>
+            <button type="button" class="qty-btn" onclick="changeQty('${item.cartKey}', -1)">-</button>
             <strong>${item.qty}</strong>
-            <button class="qty-btn" onclick="changeQty('${item.cartKey}', 1)">+</button>
+            <button type="button" class="qty-btn" onclick="changeQty('${item.cartKey}', 1)">+</button>
           </div>
-        </div>
-      `).join("");
+        </div>`).join("") + `
+        <div class="order-notes-box">
+          <label for="orderNotes">ملاحظات إضافية (اختياري):</label>
+          <textarea id="orderNotes" rows="2" placeholder="مثال: بدون سكر، زيادة ثلج...">${existingNotes}</textarea>
+        </div>`;
     }
 
     function toggleCart() {
@@ -1038,9 +1015,11 @@
     function submitOrder() {
       if (cart.length === 0) { showToast("السلة فارغة، أضف منتجات أولاً!"); return; }
       const total = cart.reduce((sum, i) => sum + i.price * i.qty, 0).toFixed(2);
-      const summary = "طلب جديد من raa web (راء كافيه):\n" +
+      const notes = document.getElementById("orderNotes")?.value.trim();
+      let summary = "طلب جديد من raa web (راء كافيه):\n" +
         cart.map(i => `- ${i.displayName} × ${i.qty} (${(i.price * i.qty).toFixed(2)} ر.س)`).join("\n") +
         `\nالإجمالي: ${total} ر.س`;
+      if (notes) summary += `\nملاحظات: ${notes}`;
       if (navigator.clipboard) navigator.clipboard.writeText(summary);
       showToast("تم نسخ ملخص طلبك بنجاح! ✓");
     }
